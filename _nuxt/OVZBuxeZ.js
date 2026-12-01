@@ -1,0 +1,1 @@
+import{b as e,ct as t,k as n,mt as r}from"./BBlWDy4i.js";import{m as i,p as a}from"./ELzygCyU.js";import{f as o}from"#entry";var s=n({__name:`index`,setup(n){let s=a(),c=i(),l=o();return t(()=>{let e=s.params.groupSlug||l.user.value?.groupSlug||``;c.replace(`/g/${e}/r/create/paste`)}),(t,n)=>(r(),e(`div`))}});export{s as default};

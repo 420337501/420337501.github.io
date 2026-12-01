@@ -1,1 +1,0 @@
-import{c as e,u as t}from"./BbPy0T_e.js";import{f as n}from"#entry";var r=e(()=>{let{user:e}=n();e.value?.canManage||(console.warn(`User is not allowed to manage group settings`),t(`/`))});export{r as default};

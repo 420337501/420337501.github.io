@@ -1,4 +1,4 @@
-/* Keep the native Mealie layout; suppress controls that require an external server. */
+/* Keep the native Mealie layout; suppress controls that require an external server (keep /shopping-lists active on GitHub Pages). */
 .family-welcome-actions a[href*="/r/create"],
 .v-navigation-drawer a[href*="/r/create"],
 .v-navigation-drawer a[href^="/admin"],
@@ -15,5 +15,5 @@
 .family-recipe-page .family-import-panel[aria-label="试做记录"],
 .family-recipe-page .family-import-panel[aria-label="组合与吃法"],
 .family-recipe-actions .custom-btn-group > :not(:first-child) { display:none !important; }
-.catalog-classic-link { text-align:center; padding:0 16px 22px; background:#f5f7f3; font:13px system-ui,sans-serif; }
-.catalog-classic-link a { color:#426b5b; }
+.catalog-classic-link { text-align:center; padding:0 16px 24px; background:#f8f6f1; font:13px system-ui,sans-serif; }
+.catalog-classic-link a { color:#3e6656; }

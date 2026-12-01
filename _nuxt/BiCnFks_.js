@@ -1,0 +1,1 @@
+import{g as e}from"./BBlWDy4i.js";import{p as t}from"./ELzygCyU.js";import{f as n}from"#entry";var r=function(){let r=n(),i=t(),a=e(()=>r.loggedIn.value);return{loggedIn:a,isOwnGroup:e(()=>i.params.groupSlug?a.value&&r.user.value?.groupSlug===i.params.groupSlug:a.value)}};export{r as t};

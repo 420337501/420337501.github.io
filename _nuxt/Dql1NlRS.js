@@ -1,1 +1,0 @@
-import{c as e,u as t}from"./BbPy0T_e.js";import{f as n}from"#entry";var{user:r}=n(),i=e(()=>{r.value?.canManageHousehold||t(`/`)});export{i as default};

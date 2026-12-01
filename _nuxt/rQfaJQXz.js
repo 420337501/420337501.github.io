@@ -1,1 +1,0 @@
-import{K as e}from"./7SfDdOfm.js";var t=e(`v-card-title`);export{t};

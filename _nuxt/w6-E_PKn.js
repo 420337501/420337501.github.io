@@ -1,1 +1,0 @@
-import{c as e,u as t}from"./BbPy0T_e.js";import{f as n}from"#entry";var r=e(()=>{let{user:e}=n();e.value?.advanced||(console.warn(`User is not allowed to access advanced features`),t(`/`))});export{r as default};

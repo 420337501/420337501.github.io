@@ -1,1 +1,0 @@
-import{t as e}from"./Bwew2vPh.js";function t(){let t=e(`family-catalog-return`,()=>({}));return{saveReturnPath(e,n){e&&(t.value[e]=n)},readReturnPath(e){return t.value[e]||`/g/${e}`}}}export{t};

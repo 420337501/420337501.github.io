@@ -1,0 +1,1 @@
+import{b as e,ct as t,k as n,mt as r}from"./BBlWDy4i.js";import{m as i}from"./ELzygCyU.js";var a=n({__name:`index`,setup(n){let a=i();return t(()=>{a.push(`/group/data/foods`)}),(t,n)=>(r(),e(`div`))}});export{a as default};

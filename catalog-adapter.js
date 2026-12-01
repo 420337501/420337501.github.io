@@ -7,7 +7,7 @@
   const household={id:householdId,name:'家庭',slug:'family',groupId,preferences:{privateHousehold:false}};
   const user={id:userId,username:'家庭访客',fullName:'家庭访客',email:'',group:group.name,groupId,groupSlug:'family',household:household.name,householdId,householdSlug:'family',admin:false,canInvite:false,canManage:false,canOrganize:false,canManageHousehold:false,cacheKey:'public-catalog',tokens:[],preferences:{}};
   const about={version:'v3.28.0',defaultGroupSlug:'family',defaultHouseholdSlug:'family',production:true,isDemo:false,allowSignup:false,enableOpenai:false,oidcEnabled:false,baseUrl:location.origin};
-  const theme={lightPrimary:'#214f40',lightAccent:'#426b5b',lightSecondary:'#4f775b',lightInfo:'#1a4e3e'};
+  const theme={lightPrimary:'#1f4b3c',lightAccent:'#3e6656',lightSecondary:'#b8783a',lightInfo:'#1f4b3c'};
   const get=()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{return {}}};
   const put=s=>{try{localStorage.setItem(key,JSON.stringify(s))}catch{}};
   const find=v=>records.find(r=>r.id===v||r.slug===v);

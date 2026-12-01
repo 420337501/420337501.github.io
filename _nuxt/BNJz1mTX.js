@@ -1,0 +1,1 @@
+import{K as e}from"./DpHVpWas.js";var t=e(`v-card-title`);export{t};

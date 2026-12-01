@@ -1,1 +1,0 @@
-import{g as e,tt as t}from"./BBlWDy4i.js";import{m as n,p as r}from"./BbPy0T_e.js";function i(i,a){let o=r(),s=n();return e({get(){return o.query[i]??a??null},set(e){t(()=>{s.replace({query:{...o.query,[i]:e}})})}})}export{i as t};

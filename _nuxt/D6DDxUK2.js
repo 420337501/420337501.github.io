@@ -1,0 +1,1 @@
+import{c as e,u as t}from"./ELzygCyU.js";import{f as n}from"#entry";var r=e(()=>{let{user:e}=n();e.value?.admin||t(`/`)});export{r as default};

@@ -1,1 +1,0 @@
-import{r as e}from"./3mk5PStt.js";var t=e(`/svgs/manage-cookbooks.svg`);export{t};

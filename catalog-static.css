@@ -1,0 +1,19 @@
+/* Keep the native Mealie layout; suppress controls that require an external server. */
+.family-welcome-actions a[href*="/r/create"],
+.v-navigation-drawer a[href*="/r/create"],
+.v-navigation-drawer a[href^="/admin"],
+.v-navigation-drawer a[href^="/group"],
+.v-navigation-drawer a[href^="/household"],
+.v-navigation-drawer a[href^="/user"],
+.v-navigation-drawer a[href*="/recipes/timeline"],
+.family-app-header a[href="/login"],
+.family-app-header .v-toolbar__content > button:last-child,
+.v-navigation-drawer button[aria-haspopup="menu"],
+.v-navigation-drawer .v-list-group,
+.v-navigation-drawer a[href$="/cookbooks"],
+.family-recipe-page button[aria-label="记录这次试做"],
+.family-recipe-page .family-import-panel[aria-label="试做记录"],
+.family-recipe-page .family-import-panel[aria-label="组合与吃法"],
+.family-recipe-actions .custom-btn-group > :not(:first-child) { display:none !important; }
+.catalog-classic-link { text-align:center; padding:0 16px 22px; background:#f5f7f3; font:13px system-ui,sans-serif; }
+.catalog-classic-link a { color:#426b5b; }

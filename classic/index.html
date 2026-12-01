@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#184c3b"><meta name="description" content="29 道中西家庭菜谱、独立酱料库与 3 项基础搭配：意面、米饭面食与软嫩配菜，按人数换算用量，每人份营养估算。">
+<title>家里的菜谱 · 家庭厨房</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23184c3b'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23fff'/%3E%3Cpath d='M21 24c24-8 24 8 0 8s0 16 23 8' fill='none' stroke='%23e2a03f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="recipes.js" defer></script><script src="family-recipes.js" defer></script><script src="nutrition.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#">家里的菜谱<span>家庭厨房</span></a><span class="edition">33 道菜 · 1 款酱料</span></header>
+<main id="main">
+ <section class="intro"><div><p class="eyebrow">家庭厨房</p><h1>今天，想吃点什么？</h1><p>认真收好每一道配方，慢慢找到家人喜欢的味道。</p><button class="outline-button welcome-shopping" data-view="shopping">买菜清单</button></div><div class="welcome-mark"><svg viewBox="0 0 180 150" fill="none" aria-hidden="true"><path d="M28 105h124M40 105a50 50 0 0 1 100 0M66 45c-10-16 13-17 3-33M90 40c-10-16 13-17 3-33M114 45c-10-16 13-17 3-33M53 118h74M69 130h42" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>从一顿好好吃的饭开始</span></div></section>
+ <div class="kitchen-layout"><aside class="recipe-sidebar" aria-label="菜谱筛选"><p class="sidebar-title">选择菜谱</p><nav class="view-tabs" aria-label="菜谱视图"><button data-view="all" class="view-tab active" aria-pressed="true">全部菜谱 <span id="all-count">29</span></button><button data-view="liked" class="view-tab" aria-pressed="false">家人喜欢 <span id="liked-count">0</span></button><button data-view="favorites" class="view-tab" aria-pressed="false">我的收藏 <span id="favorite-count">0</span></button><button data-view="shopping" class="view-tab" aria-pressed="false">买菜清单 <span id="shop-count">0</span></button></nav><div class="module-entries"><button id="sauce-entry" data-view="sauces" class="view-tab archive-entry" aria-pressed="false">酱料库 <span id="sauce-count">1</span></button><button id="archive-entry" data-view="archived" class="view-tab archive-entry" aria-pressed="false">已归档 <span id="archive-count">0</span></button></div>
+ <section id="catalog-controls"><label class="search-label sr-only" for="search">找菜谱或食材</label><div class="search-row"><input id="search" type="search" placeholder="搜索菜名、食材……"><label class="quick-filter"><input id="quick" type="checkbox">30 分钟内</label></div><div class="family-filters"><label>菜谱类型 <select id="cuisine" aria-label="菜谱类型"><option value="全部">全部</option><option>意面</option><option>中式米面</option><option>家庭配菜</option><option>烘焙甜点</option></select></label><label>口味 <select id="taste" aria-label="口味"><option value="全部">全部</option><option>番茄口味</option><option>咖喱口味</option><option>花生酱口味</option><option>卤香口味</option><option>清淡原味</option></select></label></div><div class="filters" id="category-filters" aria-label="菜谱分类"></div></section></aside><div class="catalog-content">
+ <div class="section-heading"><h2 id="section-title">我们的菜谱</h2><span id="result-count" aria-live="polite"></span></div>
+ <p id="archive-help" class="archive-help" hidden>这些菜已从日常列表移除。恢复后会重新出现在原模块中，收藏、评分和笔记仍保留；买菜清单需要重新加入。</p><section class="cards" id="cards" aria-label="家庭菜谱"></section><section id="shopping-panel" hidden></section><section id="basic-panel" class="basic-panel" aria-label="主食与基础搭配"></section></div></div>
+ <footer class="footer"><p>新配方先试做，喜欢后再标记；用量按饭量调整。</p><p>收藏、“家人喜欢”、评分、口味笔记、归档、成品重量和清单保存在当前浏览器，换设备不会自动同步。</p><p>正餐可按 1–4 人换算，营养按每人一份估算。酱料按批制作，营养按注明的单次食用量估算；可选原料和组合吃法另算。实际没吃完、替代食材和额外调味也需另算。</p><p>本站为家常配方整理及原创候选做法，未逐道试做。热量不是儿童供餐指标；同桌共享食材，各自按饭量分盛。新配料明确列出、可分开放，不要求尝一口。</p><p>每道菜附营养估算口径；食材品牌、口感和实际摄入会影响结果。参考 <a href="https://www.healthychildren.org/English/ages-stages/toddler/nutrition/Pages/picky-eaters.aspx" target="_blank" rel="noopener noreferrer">AAP · 熟悉食物与新食物的供餐方法</a>。</p></footer>
+</main>
+<dialog id="recipe-dialog" aria-labelledby="recipe-title"><div id="recipe-detail"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">请启用浏览器 JavaScript，以查看菜谱、调整人数和使用收藏。</p></noscript>
+</body></html>

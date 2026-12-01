@@ -1,0 +1,1 @@
+import{r as e}from"./3mk5PStt.js";var t=e(`/svgs/manage-group-settings.svg`);export{t};

@@ -1,0 +1,1 @@
+import{k as e,mt as t,v as n}from"./BBlWDy4i.js";import{n as r}from"#entry";import{t as i}from"./CNs_Ozdc.js";var a=e({__name:`admin`,setup(e){return i({middleware:[`admin-only`]}),(e,i)=>{let a=r;return t(),n(a)}}});export{a as default};

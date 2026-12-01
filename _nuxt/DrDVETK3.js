@@ -1,0 +1,1 @@
+import{B as e}from"./Bpd53_OI.js";import{k as t,xt as n,y as r}from"./BBlWDy4i.js";import{f as i}from"#entry";var a=Object.assign(t({__name:`AdvancedOnly`,setup(t){let a=i().user.value?.advanced||!1;return(t,i)=>e(a)?n(t.$slots,`default`,{},void 0,void 0,0):r(``,!0)}}),{__name:`AdvancedOnly`});export{a as t};

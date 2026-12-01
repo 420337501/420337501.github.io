@@ -1,0 +1,1 @@
+import{N as e,O as t,S as n}from"./Bpd53_OI.js";import{ct as r}from"./BBlWDy4i.js";function i(){let i=t(!1);return r(()=>{window.requestAnimationFrame(()=>{i.value=!0})}),{ssrBootStyles:e(()=>i.value?void 0:{transition:`none !important`}),isBooted:n(i)}}export{i as t};

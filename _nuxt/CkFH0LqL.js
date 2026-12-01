@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./BySQA94u.js","./B4cVd0we.js"])))=>i.map(i=>d[i]);
+import{d as e}from"#entry";var t=async()=>{let{ro:t}=await e(async()=>{let{ro:e}=await import(`./BySQA94u.js`);return{ro:e}},__vite__mapDeps([0,1]),import.meta.url),{default:n}=await e(async()=>{let{default:e}=await import(`./CL6FfB6z.js`);return{default:e}},[],import.meta.url);return{...n,$vuetify:t}};export{t as default};

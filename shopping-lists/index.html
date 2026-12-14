@@ -27,7 +27,13 @@
     --radius: 18px;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font: 15px/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  html, body {
+    margin: 0; padding: 0;
+    background-color: var(--bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.026'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    color: var(--text); font: 15px/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+  }
   a { color: var(--primary); text-decoration: none; }
   a:hover { text-decoration: underline; }
   button, input { font: inherit; }
@@ -212,7 +218,10 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="back-link" href="/g/family/">← 返回菜谱</a>
-      <div class="brand-title">买菜清单</div>
+      <div class="brand-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.1 13.34l2.83-2.83L3.91 3.5a4.008 4.008 0 0 0 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/></svg>
+        家里的菜谱 · 买菜清单
+      </div>
       <span class="top-badge" id="top-stats">加载中…</span>
     </div>
   </header>
@@ -298,6 +307,16 @@
   }
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  function fmtTime(val) {
+    return String(val || '')
+      .replace(/\s*hours?\s*/gi, '小时')
+      .replace(/\s*minutes?\s*/gi, '分钟')
+      .replace(/\s*seconds?\s*/gi, '秒')
+      .replace(/约\s+(\d)/g, '约$1')
+      .replace(/(\d)\s+(小时|分钟|秒)/g, '$1$2')
+      .trim();
   }
 
   function fmtNum(n) {
@@ -509,7 +528,7 @@
       }
       if (r.totalTime) {
         const t = document.createElement('span');
-        t.textContent = r.totalTime;
+        t.textContent = fmtTime(r.totalTime);
         meta.appendChild(t);
       }
       info.appendChild(meta);

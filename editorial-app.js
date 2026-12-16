@@ -2,6 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'family-pasta-v1';
+  const SHOPPING_KEY = 'family-shopping-list-v2';
   const catalog = window.FamilyCatalogData || { records: [], categories: [] };
   const allRecords = Array.isArray(catalog.records) ? catalog.records : [];
   const allCategories = Array.isArray(catalog.categories) ? catalog.categories : [];
@@ -30,6 +31,7 @@
     viewCountAll: document.getElementById('view-count-all'),
     viewCountFav: document.getElementById('view-count-fav'),
     viewCountMade: document.getElementById('view-count-made'),
+    shoppingCount: document.getElementById('nav-shopping-count'),
     viewButtons: Array.from(document.querySelectorAll('[data-view]')),
     searchInput: document.getElementById('search-input'),
     searchClear: document.getElementById('search-clear'),
@@ -347,6 +349,15 @@
     els.viewCountAll.textContent = String(activeRecords.length);
     els.viewCountFav.textContent = String(favCount);
     els.viewCountMade.textContent = String(madeCount);
+    if (els.shoppingCount) {
+      try {
+        const shop = JSON.parse(localStorage.getItem(SHOPPING_KEY) || '{}') || {};
+        const count = shop.selected && typeof shop.selected === 'object' ? Object.keys(shop.selected).length : 0;
+        els.shoppingCount.textContent = String(count);
+      } catch {
+        els.shoppingCount.textContent = '0';
+      }
+    }
 
     for (const btn of els.viewButtons) {
       btn.setAttribute('aria-pressed', btn.dataset.view === state.view ? 'true' : 'false');

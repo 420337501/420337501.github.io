@@ -549,6 +549,12 @@ img {
   color: var(--ink);
 }
 
+.action-toggle[aria-pressed="true"].is-shop {
+  border-color: var(--ink);
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
 .action-toggle[aria-pressed="true"].is-fav {
   border-color: var(--accent-warm);
   background-color: rgba(138, 107, 74, 0.09);
@@ -1476,9 +1482,13 @@ img {
   .header-nav {
     width: 100%;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
     padding-top: 8px;
     border-top: 1px solid var(--border);
+  }
+
+  .header-nav .nav-zh {
+    font-size: var(--text-sm);
   }
 
   .nav-en {

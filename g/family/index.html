@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/editorial.css?v=20261216b">
+  <link rel="stylesheet" href="/editorial.css?v=20261216c">
   <script defer src="/public-data.js"></script>
-  <script defer src="/photo-store.js?v=20261216b"></script>
-  <script defer src="/editorial-app.js?v=20261216b"></script>
+  <script defer src="/photo-store.js?v=20261216c"></script>
+  <script defer src="/editorial-app.js?v=20261216c"></script>
 </head>
 <body>
   <header class="site-header">
@@ -42,6 +42,10 @@
           <span class="nav-zh">还没做</span>
           <span class="nav-en">To Make</span>
         </button>
+        <a class="nav-tab nav-shopping" href="/shopping-lists/">
+          <span class="nav-zh">买菜清单</span>
+          <span class="nav-en">Shopping (<span id="nav-shopping-count">0</span>)</span>
+        </a>
       </nav>
     </div>
   </header>
@@ -96,8 +100,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>数据读取自公开快照 public-data.js，收藏、做过与本地实拍图保存在当前浏览器。</p>
-    <p><a class="inline-link" href="/classic/">经典版入口</a></p>
+    <p>数据读取自公开快照 public-data.js，收藏、做过、买菜清单与本地实拍图保存在当前浏览器。</p>
   </footer>
 </body>
 </html>

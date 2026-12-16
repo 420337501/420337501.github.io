@@ -2,6 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'family-pasta-v1';
+  const SHOPPING_KEY = 'family-shopping-list-v2';
   const DEFAULT_SLUG = 'bo-fen-cui-pi-zhao-shao-ji-tui';
   const catalog = window.FamilyCatalogData || { records: [] };
   const allRecords = Array.isArray(catalog.records) ? catalog.records : [];
@@ -199,13 +200,38 @@
     }
   }
 
+  function readShoppingState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(SHOPPING_KEY) || '{}') || {};
+      return {
+        selected: raw.selected && typeof raw.selected === 'object' ? raw.selected : {},
+        checked: raw.checked && typeof raw.checked === 'object' ? raw.checked : {},
+        custom: Array.isArray(raw.custom) ? raw.custom : [],
+      };
+    } catch {
+      return { selected: {}, checked: {}, custom: [] };
+    }
+  }
+
+  function writeShoppingState(next) {
+    try {
+      localStorage.setItem(SHOPPING_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
   function renderHeaderActions() {
     const local = readLocalState();
     const isFav = (local.favorites || []).includes(recipe.legacyId);
     const madeDate = local.made && local.made[recipe.legacyId];
+    const shop = readShoppingState();
+    const inShop = Boolean(shop.selected[recipe.slug]);
 
     const favBtn = document.getElementById('btn-fav');
     const madeBtn = document.getElementById('btn-made');
+    const shopBtn = document.getElementById('btn-shop');
+    const navShopCount = document.getElementById('nav-shopping-count');
     if (favBtn) {
       favBtn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
       favBtn.textContent = isFav ? '★ 已收藏' : '☆ 收藏';
@@ -213,6 +239,13 @@
     if (madeBtn) {
       madeBtn.setAttribute('aria-pressed', madeDate ? 'true' : 'false');
       madeBtn.textContent = madeDate ? `做过 (${formatDate(madeDate)})` : '标记做过';
+    }
+    if (shopBtn) {
+      shopBtn.setAttribute('aria-pressed', inShop ? 'true' : 'false');
+      shopBtn.textContent = inShop ? '✓ 已在买菜清单' : '＋ 加入买菜清单';
+    }
+    if (navShopCount) {
+      navShopCount.textContent = String(Object.keys(shop.selected).length);
     }
   }
 
@@ -359,6 +392,7 @@
             </dl>
 
             <div class="hero-actions">
+              <button type="button" id="btn-shop" class="action-toggle is-shop" aria-pressed="false">＋ 加入买菜清单</button>
               <button type="button" id="btn-fav" class="action-toggle is-fav" aria-pressed="false">☆ 收藏</button>
               <button type="button" id="btn-made" class="action-toggle is-made" aria-pressed="false">标记做过</button>
               <button type="button" id="btn-wake" class="action-toggle is-wake" aria-pressed="false">屏幕常亮</button>
@@ -505,6 +539,20 @@
     }
 
     renderRecipePhoto();
+
+    const shopBtn = document.getElementById('btn-shop');
+    if (shopBtn) {
+      shopBtn.addEventListener('click', () => {
+        const shop = readShoppingState();
+        if (shop.selected[recipe.slug]) {
+          delete shop.selected[recipe.slug];
+        } else {
+          shop.selected[recipe.slug] = currentScale || 1;
+        }
+        writeShoppingState(shop);
+        renderHeaderActions();
+      });
+    }
 
     document.getElementById('btn-fav').addEventListener('click', () => {
       const local = readLocalState();

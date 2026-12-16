@@ -396,11 +396,6 @@
               <button type="button" id="btn-fav" class="action-toggle is-fav" aria-pressed="false">☆ 收藏</button>
               <button type="button" id="btn-made" class="action-toggle is-made" aria-pressed="false">标记做过</button>
               <button type="button" id="btn-wake" class="action-toggle is-wake" aria-pressed="false">屏幕常亮</button>
-              ${
-                recipe.orgURL
-                  ? `<a class="inline-link" href="${escapeHtml(recipe.orgURL)}" target="_blank" rel="noopener noreferrer">原配方链接</a>`
-                  : ''
-              }
             </div>
           </div>
         </header>

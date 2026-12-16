@@ -10,11 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/editorial.css?v=20261216i">
-  <script src="/theme-mode.js?v=20261216i"></script>
+  <link rel="stylesheet" href="/editorial.css?v=20261216j">
+  <script src="/theme-mode.js?v=20261216j"></script>
   <script defer src="/public-data.js"></script>
-  <script defer src="/photo-store.js?v=20261216i"></script>
-  <script defer src="/editorial-app.js?v=20261216i"></script>
+  <script defer src="/photo-store.js?v=20261216j"></script>
+  <script defer src="/editorial-app.js?v=20261216j"></script>
 </head>
 <body>
   <header class="site-header">
@@ -74,6 +74,12 @@
     </section>
 
     <section class="archive-toolbar" id="archive-toolbar" aria-label="选菜与筛选">
+      <div class="mobile-pick-bar" aria-label="随手翻一道">
+        <span class="mobile-pick-label">随手一菜</span>
+        <a class="mobile-pick-link" id="mobile-pick-link" href="#">加载中…</a>
+        <button type="button" class="mobile-pick-btn" id="mobile-shuffle-btn">换一道</button>
+      </div>
+
       <div class="search-row">
         <div class="search-box">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

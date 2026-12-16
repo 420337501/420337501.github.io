@@ -833,6 +833,26 @@ img {
   gap: 8px;
 }
 
+.chapter-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+  flex-shrink: 0;
+  transform: translateY(2px);
+}
+
+.chapter-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.mobile-pick-bar {
+  display: none;
+}
+
 .section-dot {
   color: var(--accent);
   font-size: 0.8em;
@@ -1618,21 +1638,82 @@ img {
   }
 
   .archive-toolbar {
+    padding-top: 2px;
     gap: 12px;
+    border-bottom: 0;
+  }
+
+  .mobile-pick-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background-color: var(--card-paper);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+  }
+
+  .mobile-pick-label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .mobile-pick-link {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--ink-strong);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobile-pick-btn {
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg);
+    color: var(--ink-secondary);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .search-row {
     flex-wrap: nowrap;
-    gap: 12px;
+    gap: 8px;
   }
 
   .search-box {
     flex: 1 1 auto;
   }
 
+  .search-icon {
+    left: 11px;
+  }
+
+  .search-input {
+    height: 40px;
+    padding: 0 30px 0 34px;
+    background-color: var(--card-paper);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+  }
+
+  .search-input:focus {
+    border-color: var(--accent);
+  }
+
   .sort-control {
     width: auto;
-    gap: 4px;
+    gap: 0;
   }
 
   .sort-control span {
@@ -1641,38 +1722,84 @@ img {
 
   .sort-select {
     flex: none;
-    max-width: 108px;
-    padding: 0 2px;
+    height: 40px;
+    max-width: 104px;
+    padding: 0 8px;
+    background-color: var(--card-paper);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
   }
 
   .category-tabs {
-    gap: 18px;
-    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
-    mask-image: linear-gradient(to right, #000 88%, transparent);
-    padding-right: 20px;
+    gap: 8px;
+    padding: 2px 16px 4px 0;
+    -webkit-mask-image: linear-gradient(to right, #000 90%, transparent);
+    mask-image: linear-gradient(to right, #000 90%, transparent);
+  }
+
+  .cat-tab {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--card-paper);
+    color: var(--ink-secondary);
+    margin-bottom: 0;
+  }
+
+  .cat-tab[aria-selected="true"] {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .cat-tab[aria-selected="true"] .cat-tab-count {
+    opacity: 0.85;
   }
 
   .archive-chapters {
-    margin-top: 24px;
-    gap: 40px;
+    margin-top: 20px;
+    gap: 26px;
   }
 
   .chapter-head {
-    padding-bottom: 12px;
+    padding: 0 4px 10px;
+    border-bottom: 0;
+  }
+
+  .chapter-count {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .menu-grid {
+    background-color: var(--card-paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2px 14px;
+    box-shadow: 0 1px 3px rgba(43, 36, 31, 0.03);
   }
 
   .menu-entry {
-    padding: 16px 2px;
+    padding: 15px 2px;
     gap: 14px;
   }
 
+  .menu-entry:last-child {
+    border-bottom: 0;
+  }
+
   .menu-entry-title {
-    font-size: 1.0625rem;
+    font-size: 1.03125rem;
     color: var(--ink-strong);
   }
 
+  .menu-entry-thumb {
+    border-radius: 6px;
+  }
+
   .menu-entry:hover {
-    padding-left: 6px;
+    background-color: transparent;
+    padding-left: 2px;
   }
 
   /* Crisp, high-contrast paper surface for mobile kitchen reading (Light & Dark aware) */

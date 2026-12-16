@@ -280,9 +280,10 @@
     const cats = (r.recipeCategory || []).map((c) => c.name).join(' / ');
     const timeText = formatTimeParts(r.totalTime).main;
     const kcal = parseCalories(r);
-    const servings = r.recipeServings ? `${r.recipeServings} 人份` : '';
+    const servings = r.recipeServings ? `${r.recipeServings}人份` : '';
     const isFav = favSet.has(r.legacyId);
     const isMade = Boolean(madeMap[r.legacyId]);
+    const remotePhoto = resolveRemotePhoto(r);
 
     const metaParts = [];
     if (showCat && cats) metaParts.push(`<span class="meta-cat">${escapeHtml(cats)}</span>`);
@@ -290,19 +291,43 @@
     if (servings) metaParts.push(`<span>${escapeHtml(servings)}</span>`);
     if (kcal != null) metaParts.push(`<span>${kcal} kcal</span>`);
 
+    const metaHtml = metaParts.join('<span class="meta-sep" aria-hidden="true">·</span>');
+
     const flags = [];
     if (isFav) flags.push('<span class="flag-fav">★</span>');
     if (isMade) flags.push('<span class="flag-made">做过</span>');
 
+    const asideHtml = remotePhoto
+      ? `<img class="menu-entry-thumb" src="${escapeHtml(remotePhoto)}" alt="${escapeHtml(r.name)}" width="68" height="68" loading="lazy">`
+      : `<span class="menu-entry-arrow" aria-hidden="true">&rarr;</span>`;
+
     return `
-      <a class="menu-entry" href="/g/family/r/${encodeURIComponent(r.slug)}/">
-        <div class="menu-entry-top">
-          <h3 class="menu-entry-title">${escapeHtml(r.name)}</h3>
-          ${flags.length ? `<span class="menu-entry-flags">${flags.join('')}</span>` : ''}
+      <a class="menu-entry" href="/g/family/r/${encodeURIComponent(r.slug)}/" data-entry-slug="${escapeHtml(r.slug)}">
+        <div class="menu-entry-main">
+          <div class="menu-entry-top">
+            <h3 class="menu-entry-title">${escapeHtml(r.name)}</h3>
+            ${flags.length ? `<span class="menu-entry-flags">${flags.join('')}</span>` : ''}
+          </div>
+          ${metaParts.length ? `<div class="menu-entry-meta">${metaHtml}</div>` : ''}
         </div>
-        ${r.description ? `<p class="menu-entry-desc">${escapeHtml(r.description)}</p>` : ''}
-        ${metaParts.length ? `<div class="menu-entry-meta">${metaParts.join('')}</div>` : ''}
+        <div class="menu-entry-aside" data-entry-aside="${escapeHtml(r.slug)}">${asideHtml}</div>
       </a>`;
+  }
+
+  async function hydrateEntryThumbnails() {
+    const store = window.FamilyPhotoStore;
+    if (!store) return;
+    const slots = Array.from(els.ledger.querySelectorAll('[data-entry-aside]'));
+    await Promise.all(
+      slots.map(async (aside) => {
+        const slug = aside.dataset.entryAside;
+        if (!slug) return;
+        const localPhoto = await store.getPhoto(slug);
+        if (localPhoto && aside.isConnected) {
+          aside.innerHTML = `<img class="menu-entry-thumb" src="${escapeHtml(localPhoto)}" alt="" width="68" height="68" loading="lazy">`;
+        }
+      })
+    );
   }
 
   function render() {
@@ -453,6 +478,8 @@
           </div>
         </section>`;
     }
+
+    hydrateEntryThumbnails();
   }
 
   for (const btn of els.viewButtons) {

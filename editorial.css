@@ -849,6 +849,10 @@ img {
   height: 100%;
 }
 
+.mobile-pick-bar {
+  display: none !important;
+}
+
 .mobile-sort-tabs {
   display: none;
 }
@@ -1800,19 +1804,25 @@ img {
   }
 
   .menu-entry.has-photo {
-    padding: 12px;
+    padding: 10px 12px 10px 10px;
+    gap: 14px;
     align-items: stretch;
   }
 
   .menu-entry.has-photo .menu-entry-photo {
-    width: 120px;
-    height: 90px;
-    border-radius: 8px;
+    width: 148px;
+    height: 112px;
+    border-radius: 10px;
   }
 
   .menu-entry.has-photo .menu-entry-main {
     justify-content: space-between;
-    padding: 2px 0;
+    padding: 3px 0;
+  }
+
+  .menu-entry.has-photo .menu-entry-title {
+    font-size: 1.0625rem;
+    line-height: 1.35;
   }
 
   .menu-entry-title {

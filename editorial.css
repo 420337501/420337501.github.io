@@ -1482,6 +1482,29 @@ img {
     display: none;
   }
 
+  /* Compact single-row header on recipe detail page (mobile) */
+  #site-header .header-inner {
+    flex-wrap: nowrap;
+    padding: 11px var(--gutter);
+    gap: 12px;
+  }
+
+  #site-header .brand-wordmark {
+    font-size: 1.1875rem;
+    letter-spacing: 0.04em;
+  }
+
+  #site-header .header-nav {
+    width: auto;
+    padding-top: 0;
+    border-top: 0;
+    gap: 14px;
+  }
+
+  #site-header .nav-tab[href^="#"] {
+    display: none;
+  }
+
   .header-nav {
     width: 100%;
     justify-content: space-between;
@@ -1556,6 +1579,11 @@ img {
     gap: 14px;
   }
 
+  .menu-entry-title {
+    font-size: 1.0625rem;
+    color: #221C18;
+  }
+
   .menu-entry:hover {
     padding-left: 6px;
   }
@@ -1570,23 +1598,105 @@ img {
   }
 
   .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
   .action-toggle {
-    flex: 1 1 auto;
+    width: 100%;
+    height: 40px;
     justify-content: center;
     padding: 0 10px;
   }
 
+  /* Crisp, high-contrast bright paper surface for mobile kitchen reading */
+  .ingredients-col,
+  #sec-steps {
+    background-color: #FCFBF7;
+    border: 1px solid var(--border);
+    padding: 18px 16px;
+  }
+
+  .ingredient-btn {
+    padding: 13px 2px;
+    font-size: 1.03125rem;
+    color: #221C18;
+  }
+
+  .ing-name {
+    color: #221C18;
+  }
+
+  .ing-amount {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Full-width mobile steps with solid circular step badge (zero wasted left gutter) */
   .step-item {
-    grid-template-columns: 30px minmax(0, 1fr);
-    gap: 12px;
-    padding: 18px 4px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    padding: 20px 2px;
+    border-left: 0;
+  }
+
+  .step-item.is-active {
+    background-color: var(--accent-tint);
+    padding: 20px 10px;
+    margin: 0 -10px;
+  }
+
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: #FCFBF7;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step-item.is-active .step-num {
+    color: #FCFBF7;
+  }
+
+  .step-item.is-done .step-num {
+    background-color: var(--done-sage);
+    color: #FCFBF7;
+  }
+
+  .step-body {
+    display: contents;
+  }
+
+  .step-summary {
+    flex: 1 1 calc(100% - 40px);
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: #221C18;
+    line-height: 1.4;
+  }
+
+  .step-text {
+    flex: 0 0 100%;
+    margin: 4px 0 0;
+    font-size: 1.0625rem;
+    color: #26201C;
+    line-height: 1.8;
+    max-width: none;
   }
 
   .mobile-jump-bar {
-    top: 89px;
+    top: 49px;
   }
 }
 

@@ -5,20 +5,22 @@
    ========================================================================== */
 
 :root {
-  /* Washi Paper & Sumi Ink Palette */
-  --bg: #F7F6F2;
-  --surface: #EFECE4;
-  --surface-elevated: #FAF9F6;
-  --border: #E5E2DA;
-  --border-strong: #CBC6BA;
+  /* Glazed Clay Editorial Palette (暖釉赭红) — Warm, appetizing, low-glare */
+  --bg: #F4F0E8;
+  --surface: #EAE3D6;
+  --surface-elevated: #FAF7F1;
+  --header-bg: rgba(248, 245, 239, 0.95);
+  --border: rgba(45, 38, 33, 0.08);
+  --border-strong: rgba(45, 38, 33, 0.2);
 
-  --ink: #262522;            /* Deep sumi ink — >13.5:1 contrast */
-  --ink-secondary: #4E4C46;  /* Warm slate charcoal */
-  --ink-muted: #6C6961;      /* Stone gray — WCAG AA (>= 4.8:1 on #F7F6F2) */
+  --ink: #2D2621;
+  --ink-secondary: #463E38;
+  --ink-muted: #70655C;
 
-  --accent: #262522;         /* Restraint: sumi ink primary interactive state */
-  --accent-warm: #8A6B4A;    /* Quiet earthen bronze for favorites/emphasis */
-  --done-sage: #4A6246;      /* Dried herb green for checked/completed */
+  --accent: #9B4A2E;
+  --accent-tint: rgba(155, 74, 46, 0.085);
+  --accent-warm: #9B4A2E;
+  --done-sage: #4A6246;
 
   /* Typography: 2 families only + tabular-nums */
   --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
@@ -105,9 +107,10 @@ img {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(247, 246, 242, 0.94);
+  background-color: var(--header-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
 }
 
 .header-inner {
@@ -240,8 +243,8 @@ img {
   left: 0;
   right: 0;
   bottom: -4px;
-  height: 1.5px;
-  background-color: var(--ink);
+  height: 2px;
+  background-color: var(--accent);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform var(--dur) var(--ease-out);
@@ -249,7 +252,7 @@ img {
 
 .nav-tab:hover .nav-zh,
 .nav-search-trigger:hover .nav-zh {
-  color: var(--accent-warm);
+  color: var(--accent);
 }
 
 .nav-tab[aria-pressed="true"]::after {
@@ -258,7 +261,7 @@ img {
 
 .nav-tab[aria-pressed="true"] .nav-zh {
   font-weight: 600;
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .nav-tab[aria-pressed="true"] .nav-en {
@@ -498,9 +501,9 @@ img {
   align-items: center;
   gap: 8px;
   padding: 9px 18px;
-  border: 1px solid var(--ink);
-  background-color: var(--ink);
-  color: var(--bg);
+  border: 1px solid var(--accent);
+  background-color: var(--accent);
+  color: var(--surface-elevated);
   font-size: var(--text-sm);
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -509,7 +512,7 @@ img {
 
 .primary-link-btn:hover {
   background-color: transparent;
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .ghost-text-btn {
@@ -729,9 +732,9 @@ img {
 }
 
 .cat-tab[aria-selected="true"] {
-  color: var(--ink);
+  color: var(--accent);
   font-weight: 600;
-  border-bottom-color: var(--ink);
+  border-bottom-color: var(--accent);
 }
 
 .cat-tab-count {
@@ -767,9 +770,9 @@ img {
 
 .section-h2 {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: var(--text-heading);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.03em;
   color: var(--ink);
   display: inline-flex;
@@ -778,8 +781,8 @@ img {
 }
 
 .section-dot {
-  color: var(--ink-muted);
-  font-size: 0.75em;
+  color: var(--accent);
+  font-size: 0.8em;
 }
 
 .section-en {
@@ -835,16 +838,16 @@ img {
 
 .menu-entry-title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--text-heading);
-  font-weight: 600;
-  line-height: 1.4;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
   color: var(--ink);
   transition: color var(--dur) var(--ease-out);
 }
 
 .menu-entry:hover .menu-entry-title {
-  color: var(--accent-warm);
+  color: var(--accent);
 }
 
 .menu-entry-flags {
@@ -974,8 +977,8 @@ img {
 
 .segmented-item[aria-pressed="true"],
 .segmented-item.is-active {
-  background-color: var(--ink);
-  color: var(--bg);
+  background-color: var(--accent);
+  color: var(--surface-elevated);
 }
 
 #sec-ingredients,
@@ -1254,8 +1257,8 @@ img {
 }
 
 .step-item.is-active {
-  background-color: var(--surface);
-  border-left-color: var(--ink);
+  background-color: var(--accent-tint);
+  border-left-color: var(--accent);
 }
 
 .step-item.is-done {
@@ -1273,7 +1276,7 @@ img {
 }
 
 .step-item.is-active .step-num {
-  color: var(--ink);
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -1297,7 +1300,7 @@ img {
   margin: 0;
   font-size: var(--text-body);
   color: var(--ink-secondary);
-  line-height: 1.85;
+  line-height: 1.88;
   max-width: 60ch;
   white-space: pre-line;
 }

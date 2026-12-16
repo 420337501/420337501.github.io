@@ -1582,7 +1582,21 @@ img {
     border-bottom: 0;
   }
 
-  .hero-photo-frame.is-empty,
+  .hero-photo-frame.is-empty {
+    aspect-ratio: auto;
+    min-height: 92px;
+  }
+
+  .hero-photo-frame.is-empty .photo-upload-trigger {
+    padding: 14px 16px;
+    gap: 6px;
+  }
+
+  .hero-photo-frame.is-empty .photo-upload-trigger svg {
+    width: 22px;
+    height: 22px;
+  }
+
   .hero-subtitle,
   .hero-desc,
   .meta-strip,

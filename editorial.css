@@ -9,11 +9,13 @@
   --bg: #F4F0E8;
   --surface: #EAE3D6;
   --surface-elevated: #FAF7F1;
+  --card-paper: #FCFBF7;
   --header-bg: rgba(248, 245, 239, 0.95);
   --border: rgba(45, 38, 33, 0.08);
   --border-strong: rgba(45, 38, 33, 0.2);
 
   --ink: #2D2621;
+  --ink-strong: #221C18;
   --ink-secondary: #463E38;
   --ink-muted: #70655C;
 
@@ -21,6 +23,7 @@
   --accent-tint: rgba(155, 74, 46, 0.085);
   --accent-warm: #9B4A2E;
   --done-sage: #4A6246;
+  --on-accent: #FCFBF7;
 
   /* Typography: 2 families only + tabular-nums */
   --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
@@ -35,6 +38,56 @@
   --gutter: clamp(20px, 4vw, 48px);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur: 180ms;
+}
+
+:root[data-color-scheme="dark"] {
+  --bg: #181614;
+  --surface: #221F1C;
+  --surface-elevated: #26231F;
+  --card-paper: #211E1B;
+  --header-bg: rgba(24, 22, 20, 0.94);
+  --border: rgba(244, 236, 226, 0.1);
+  --border-strong: rgba(244, 236, 226, 0.22);
+
+  --ink: #ECE6DD;
+  --ink-strong: #F4EFE8;
+  --ink-secondary: #CFC7BC;
+  --ink-muted: #9C9388;
+
+  --accent: #D07A57;
+  --accent-tint: rgba(208, 122, 87, 0.15);
+  --accent-warm: #D07A57;
+  --done-sage: #7DA078;
+  --on-accent: #181614;
+}
+
+.theme-toggle-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+  transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+}
+
+.theme-toggle-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background-color: var(--accent-tint);
+}
+
+.theme-toggle-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mobile-meta-line {
+  display: none;
 }
 
 *,
@@ -1472,45 +1525,36 @@ img {
 }
 
 @media (max-width: 640px) {
+  /* Compact single-row header on mobile (both Homepage & Recipe Detail) */
   .header-inner {
-    padding: 12px var(--gutter) 10px;
-    flex-wrap: wrap;
-    gap: 10px 16px;
+    flex-wrap: nowrap;
+    padding: 11px var(--gutter);
+    gap: 12px;
+  }
+
+  .brand-wordmark {
+    font-size: 1.1875rem;
+    letter-spacing: 0.04em;
   }
 
   .header-scroll-title {
     display: none;
   }
 
-  /* Compact single-row header on recipe detail page (mobile) */
-  #site-header .header-inner {
-    flex-wrap: nowrap;
-    padding: 11px var(--gutter);
-    gap: 12px;
-  }
-
-  #site-header .brand-wordmark {
-    font-size: 1.1875rem;
-    letter-spacing: 0.04em;
-  }
-
-  #site-header .header-nav {
+  .header-nav {
     width: auto;
+    justify-content: flex-end;
+    gap: 14px;
     padding-top: 0;
     border-top: 0;
-    gap: 14px;
   }
 
+  /* On mobile, hide low-value local-only filter tabs & duplicate anchor links */
+  .nav-tab[data-view="favorites"],
+  .nav-tab[data-view="made"],
+  .nav-tab[data-view="unmade"],
   #site-header .nav-tab[href^="#"] {
     display: none;
-  }
-
-  .header-nav {
-    width: 100%;
-    justify-content: space-between;
-    gap: 6px;
-    padding-top: 8px;
-    border-top: 1px solid var(--border);
   }
 
   .header-nav .nav-zh {
@@ -1521,13 +1565,42 @@ img {
     display: none;
   }
 
-  .nav-search-trigger {
-    padding-left: 10px;
+  .theme-toggle-btn {
+    width: 32px;
+    height: 32px;
   }
 
   .page-main {
-    padding-top: 16px;
+    padding-top: 14px;
     padding-bottom: 60px;
+  }
+
+  /* Mobile Recipe Hero: Ultra-lean — jump straight to ingredients & steps */
+  .editorial-hero {
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 0;
+  }
+
+  .hero-photo-frame.is-empty,
+  .hero-subtitle,
+  .hero-desc,
+  .meta-strip,
+  .hero-actions {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+
+  .mobile-meta-line {
+    display: block;
+    margin: 6px 0 0;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
   }
 
   .archive-toolbar {
@@ -1566,8 +1639,8 @@ img {
   }
 
   .archive-chapters {
-    margin-top: 28px;
-    gap: 44px;
+    margin-top: 24px;
+    gap: 40px;
   }
 
   .chapter-head {
@@ -1581,39 +1654,17 @@ img {
 
   .menu-entry-title {
     font-size: 1.0625rem;
-    color: #221C18;
+    color: var(--ink-strong);
   }
 
   .menu-entry:hover {
     padding-left: 6px;
   }
 
-  .meta-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .meta-cell {
-    padding-right: 10px;
-    margin-right: 10px;
-  }
-
-  .hero-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .action-toggle {
-    width: 100%;
-    height: 40px;
-    justify-content: center;
-    padding: 0 10px;
-  }
-
-  /* Crisp, high-contrast bright paper surface for mobile kitchen reading */
+  /* Crisp, high-contrast paper surface for mobile kitchen reading (Light & Dark aware) */
   .ingredients-col,
   #sec-steps {
-    background-color: #FCFBF7;
+    background-color: var(--card-paper);
     border: 1px solid var(--border);
     padding: 18px 16px;
   }
@@ -1621,11 +1672,11 @@ img {
   .ingredient-btn {
     padding: 13px 2px;
     font-size: 1.03125rem;
-    color: #221C18;
+    color: var(--ink-strong);
   }
 
   .ing-name {
-    color: #221C18;
+    color: var(--ink-strong);
   }
 
   .ing-amount {
@@ -1654,7 +1705,7 @@ img {
     height: 28px;
     border-radius: 50%;
     background-color: var(--accent);
-    color: #FCFBF7;
+    color: var(--on-accent);
     font-size: 0.875rem;
     font-weight: 600;
     line-height: 1;
@@ -1665,12 +1716,12 @@ img {
   }
 
   .step-item.is-active .step-num {
-    color: #FCFBF7;
+    color: var(--on-accent);
   }
 
   .step-item.is-done .step-num {
     background-color: var(--done-sage);
-    color: #FCFBF7;
+    color: var(--on-accent);
   }
 
   .step-body {
@@ -1682,7 +1733,7 @@ img {
     margin: 0;
     font-size: 1.0625rem;
     font-weight: 600;
-    color: #221C18;
+    color: var(--ink-strong);
     line-height: 1.4;
   }
 
@@ -1690,13 +1741,13 @@ img {
     flex: 0 0 100%;
     margin: 4px 0 0;
     font-size: 1.0625rem;
-    color: #26201C;
+    color: var(--ink);
     line-height: 1.8;
     max-width: none;
   }
 
   .mobile-jump-bar {
-    top: 49px;
+    top: 54px;
   }
 }
 

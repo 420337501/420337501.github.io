@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="/theme-mode.js?v=20261216g"></script>
 <script defer src="/public-data.js"></script>
 <style>
   :root {
@@ -28,11 +29,46 @@
     --accent-tint: rgba(155, 74, 46, 0.085);
     --done-sage: #4A6246;
     --danger: #9B3632;
+    --on-accent: #FAF7F1;
     --container-max: 1120px;
     --gutter: clamp(20px, 4vw, 48px);
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --dur: 180ms;
   }
+
+  :root[data-color-scheme="dark"] {
+    --bg: #181614;
+    --surface: #221F1C;
+    --surface-elevated: #26231F;
+    --header-bg: rgba(24, 22, 20, 0.94);
+    --border: rgba(244, 236, 226, 0.1);
+    --border-strong: rgba(244, 236, 226, 0.22);
+    --ink: #ECE6DD;
+    --ink-secondary: #CFC7BC;
+    --muted: #9C9388;
+    --accent: #D07A57;
+    --accent-hover: #DF8C6A;
+    --accent-tint: rgba(208, 122, 87, 0.15);
+    --done-sage: #7DA078;
+    --danger: #D96B66;
+    --on-accent: #181614;
+  }
+
+  .theme-toggle-btn {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--ink-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    flex-shrink: 0;
+    transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+  }
+  .theme-toggle-btn:hover { color: var(--accent); border-color: var(--accent); background-color: var(--accent-tint); }
+  .theme-toggle-btn svg { width: 16px; height: 16px; }
 
   * { box-sizing: border-box; }
 
@@ -647,6 +683,7 @@
           <span class="nav-en">Shopping</span>
         </a>
         <span class="top-badge" id="top-stats">加载中…</span>
+        <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="切换深浅色模式"></button>
       </nav>
     </div>
   </header>

@@ -373,6 +373,7 @@
 
           <div class="hero-copy">
             <h1 class="hero-title">${escapeHtml(recipe.name)}</h1>
+            <p class="mobile-meta-line">${escapeHtml([allCats, timeText, servingsText].filter(Boolean).join(' · '))}</p>
             <p class="hero-subtitle">${escapeHtml(subtitleParts.join(' · '))}</p>
             ${recipe.description ? `<p class="hero-desc">${escapeHtml(recipe.description)}</p>` : ''}
 

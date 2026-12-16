@@ -5,25 +5,25 @@
    ========================================================================== */
 
 :root {
-  /* Glazed Clay Editorial Palette (暖釉赭红) — Warm, appetizing, low-glare */
-  --bg: #F4F0E8;
-  --surface: #EAE3D6;
-  --surface-elevated: #FAF7F1;
-  --card-paper: #FCFBF7;
-  --header-bg: rgba(248, 245, 239, 0.95);
-  --border: rgba(45, 38, 33, 0.08);
-  --border-strong: rgba(45, 38, 33, 0.2);
+  /* Glazed Clay Editorial Palette (柔和宣纸暖釉) — Low-glare warm parchment */
+  --bg: #EAE4D8;
+  --surface: #E0D8C9;
+  --surface-elevated: #F1ECE2;
+  --card-paper: #F3EFE6;
+  --header-bg: rgba(234, 228, 216, 0.95);
+  --border: rgba(43, 36, 31, 0.09);
+  --border-strong: rgba(43, 36, 31, 0.22);
 
-  --ink: #2D2621;
-  --ink-strong: #221C18;
-  --ink-secondary: #463E38;
-  --ink-muted: #70655C;
+  --ink: #2B241F;
+  --ink-strong: #201A16;
+  --ink-secondary: #433B35;
+  --ink-muted: #6A5F56;
 
-  --accent: #9B4A2E;
-  --accent-tint: rgba(155, 74, 46, 0.085);
-  --accent-warm: #9B4A2E;
-  --done-sage: #4A6246;
-  --on-accent: #FCFBF7;
+  --accent: #96452A;
+  --accent-tint: rgba(150, 69, 42, 0.095);
+  --accent-warm: #96452A;
+  --done-sage: #475F43;
+  --on-accent: #F6F2EA;
 
   /* Typography: 2 families only + tabular-nums */
   --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;

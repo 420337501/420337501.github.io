@@ -1,0 +1,497 @@
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'family-pasta-v1';
+  const catalog = window.FamilyCatalogData || { records: [], categories: [] };
+  const allRecords = Array.isArray(catalog.records) ? catalog.records : [];
+  const allCategories = Array.isArray(catalog.categories) ? catalog.categories : [];
+
+  const CATEGORY_META = {
+    主菜: { en: 'Main Dishes' },
+    配菜: { en: 'Side & Skillet' },
+    主食: { en: 'Rice & Noodles' },
+    汤羹: { en: 'Soups & Broths' },
+    早餐: { en: 'Morning Table' },
+    点心: { en: 'Baking & Sweets' },
+    酱料: { en: 'Sauces & Dressings' },
+    抹酱: { en: 'Spreads & Jams' },
+    饮品: { en: 'Drinks' },
+  };
+
+  function resolveRemotePhoto(recipe) {
+    if (!recipe || !recipe.image) return null;
+    const raw = String(recipe.image).trim();
+    if (/^(https?:\/\/|\/|data:image\/)/i.test(raw)) return raw;
+    return null;
+  }
+
+  const els = {
+    totalBadge: document.getElementById('total-badge'),
+    viewCountAll: document.getElementById('view-count-all'),
+    viewCountFav: document.getElementById('view-count-fav'),
+    viewCountMade: document.getElementById('view-count-made'),
+    viewButtons: Array.from(document.querySelectorAll('[data-view]')),
+    searchInput: document.getElementById('search-input'),
+    searchClear: document.getElementById('search-clear'),
+    sortSelect: document.getElementById('sort-select'),
+    categoryTabs: document.getElementById('category-tabs'),
+    ledger: document.getElementById('recipe-ledger'),
+    spotlightPhotoSlot: document.getElementById('spotlight-photo-slot'),
+    spotlightLink: document.getElementById('spotlight-link'),
+    spotlightSubtitle: document.getElementById('spotlight-subtitle'),
+    spotlightDesc: document.getElementById('spotlight-desc'),
+    spotlightMeta: document.getElementById('spotlight-meta'),
+    spotlightReadBtn: document.getElementById('spotlight-read-btn'),
+    shuffleBtn: document.getElementById('shuffle-btn'),
+  };
+
+  const state = {
+    view: 'all',
+    categoryId: 'all',
+    query: '',
+    sort: 'updated',
+  };
+
+  let currentSpotlight = null;
+
+  function readLocalState() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+    } catch {
+      return {};
+    }
+  }
+
+  function getActiveRecords(local) {
+    const archived = new Set(local.archived || []);
+    return allRecords.filter((r) => !archived.has(r.legacyId));
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function parseCalories(recipe) {
+    const raw = recipe.nutrition && recipe.nutrition.calories;
+    if (raw == null || raw === '') return null;
+    const num = parseFloat(String(raw).replace(/[^\d.]/g, ''));
+    return Number.isFinite(num) ? Math.round(num) : null;
+  }
+
+  function formatTimeParts(raw) {
+    if (!raw) return { main: '', detail: '' };
+    let text = String(raw).trim();
+    if (/^(\d+)\s*hours?$/i.test(text)) text = text.replace(/^(\d+)\s*hours?$/i, '$1 小时');
+    else if (/^(\d+)\s*minutes?$/i.test(text)) text = text.replace(/^(\d+)\s*minutes?$/i, '$1 分钟');
+    const paren = text.match(/^([^（(]+)[（(](.+)[）)]$/);
+    if (paren) {
+      return { main: paren[1].trim(), detail: paren[2].trim() };
+    }
+    return { main: text, detail: '' };
+  }
+
+  async function renderSpotlightPhoto(pick, href) {
+    const slot = els.spotlightPhotoSlot;
+    if (!slot) return;
+    const store = window.FamilyPhotoStore;
+    const localPhoto = store ? await store.getPhoto(pick.slug) : null;
+    if (!currentSpotlight || currentSpotlight.slug !== pick.slug) return;
+    const photoUrl = localPhoto || resolveRemotePhoto(pick);
+
+    if (photoUrl) {
+      slot.classList.remove('is-empty');
+      slot.innerHTML = `
+        <a href="${href}" style="display:block;width:100%;height:100%;">
+          <img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(pick.name)}" width="900" height="600">
+        </a>
+        <div class="photo-overlay-actions">
+          <button type="button" class="photo-mini-btn" data-photo-action="upload">更换照片</button>
+          ${localPhoto ? '<button type="button" class="photo-mini-btn" data-photo-action="remove">移除</button>' : ''}
+        </div>
+        <input type="file" accept="image/*" class="sr-only" data-photo-input>`;
+    } else {
+      slot.classList.add('is-empty');
+      slot.innerHTML = `
+        <button type="button" class="photo-upload-trigger" data-photo-action="upload">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="1.5"></rect>
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M8 5l1.5-2h5L16 5"></path>
+          </svg>
+          <span class="photo-upload-title">上传这道菜的实拍图</span>
+          <span class="photo-upload-hint">点击选择或拖入照片 · 仅保存在当前浏览器</span>
+        </button>
+        <input type="file" accept="image/*" class="sr-only" data-photo-input>`;
+    }
+
+    const input = slot.querySelector('[data-photo-input]');
+    const handleFile = async (file) => {
+      if (!file || !store) return;
+      try {
+        const dataUrl = await store.compressImageFile(file);
+        await store.savePhoto(pick.slug, dataUrl);
+        renderSpotlightPhoto(pick, href);
+      } catch {
+        // Ignore invalid image files
+      }
+    };
+
+    slot.querySelectorAll('[data-photo-action="upload"]').forEach((btn) => {
+      btn.addEventListener('click', () => input && input.click());
+    });
+    const removeBtn = slot.querySelector('[data-photo-action="remove"]');
+    if (removeBtn && store) {
+      removeBtn.addEventListener('click', async () => {
+        await store.deletePhoto(pick.slug);
+        renderSpotlightPhoto(pick, href);
+      });
+    }
+    if (input) {
+      input.addEventListener('change', () => {
+        if (input.files && input.files[0]) handleFile(input.files[0]);
+      });
+    }
+    slot.ondragover = (e) => {
+      e.preventDefault();
+      slot.classList.add('is-dragover');
+    };
+    slot.ondragleave = () => slot.classList.remove('is-dragover');
+    slot.ondrop = (e) => {
+      e.preventDefault();
+      slot.classList.remove('is-dragover');
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handleFile(file);
+    };
+  }
+
+  function pickSpotlight(pool, preferFeatured = false) {
+    if (!pool.length) return;
+    let pick = null;
+    if (preferFeatured) {
+      pick =
+        pool.find((r) => r.slug === 'guang-shi-zhu-hou-luo-bo-men-niu-nan') ||
+        pool.find((r) => r.slug === 'bo-fen-cui-pi-zhao-shao-ji-tui') ||
+        pool[0];
+    } else {
+      pick = pool[Math.floor(Math.random() * pool.length)];
+      if (currentSpotlight && pool.length > 1) {
+        for (let i = 0; i < 4 && pick.slug === currentSpotlight.slug; i++) {
+          pick = pool[Math.floor(Math.random() * pool.length)];
+        }
+      }
+    }
+    currentSpotlight = pick;
+    const href = `/g/family/r/${encodeURIComponent(pick.slug)}/`;
+    const catName = (pick.recipeCategory && pick.recipeCategory[0] && pick.recipeCategory[0].name) || '主菜';
+    const catEn = (CATEGORY_META[catName] && CATEGORY_META[catName].en) || 'Home Cooking';
+
+    renderSpotlightPhoto(pick, href);
+    els.spotlightLink.textContent = pick.name;
+    els.spotlightLink.href = href;
+    els.spotlightReadBtn.href = href;
+    els.spotlightSubtitle.textContent = `今日一菜 · ${catName} / ${catEn}`;
+    els.spotlightDesc.textContent = pick.description || '按家庭口味校准克数与火候，打开即可下厨。';
+
+    const timeParts = formatTimeParts(pick.totalTime);
+    const timeText = timeParts.main || '视火候调整';
+    const timeSub = timeParts.detail || 'Prep & Cook';
+    const servingsText = pick.recipeServings ? `${pick.recipeServings} 人份` : '家庭份';
+    const kcal = parseCalories(pick);
+    const kcalText = kcal != null ? `${kcal} kcal` : '未估算';
+
+    els.spotlightMeta.innerHTML = `
+      <div class="meta-cell">
+        <dt>耗时：${escapeHtml(timeText)}</dt>
+        <dd>${escapeHtml(timeSub)}</dd>
+      </div>
+      <div class="meta-cell">
+        <dt>份量：${escapeHtml(servingsText)}</dt>
+        <dd>Servings</dd>
+      </div>
+      <div class="meta-cell">
+        <dt>热量：${escapeHtml(kcalText)}</dt>
+        <dd>Per Serving</dd>
+      </div>`;
+  }
+
+  function rankSearch(recipe, rawQuery) {
+    const search = rawQuery.trim().toLowerCase();
+    if (!search) return 0;
+    const terms = (search.match(/"[^"]+"|'[^']+'|[^\s,，、]+/g) || []).map((t) =>
+      t.replace(/^["']|["']$/g, '')
+    );
+    const hasMatch = (values, queries = terms) =>
+      queries.some((term) => values.some((v) => String(v ?? '').toLowerCase().includes(term)));
+
+    if (hasMatch([recipe.name], [search])) return 4;
+    if (hasMatch([recipe.name])) return 3;
+    const ingValues = (recipe.recipeIngredient || []).flatMap((i) => [
+      i.food && i.food.name,
+      i.note,
+      i.originalText,
+      i.display,
+    ]);
+    if (hasMatch(ingValues)) return 2;
+    const bodyValues = [
+      recipe.description,
+      ...(recipe.recipeInstructions || []).flatMap((s) => [s.title, s.summary, s.text]),
+      ...(recipe.notes || []).flatMap((n) => [n.title, n.text]),
+    ];
+    if (hasMatch(bodyValues)) return 1;
+    return 0;
+  }
+
+  function renderCategoryTabs(activeRecords) {
+    const counts = new Map();
+    for (const r of activeRecords) {
+      for (const c of r.recipeCategory || []) {
+        counts.set(c.id, (counts.get(c.id) || 0) + 1);
+      }
+    }
+
+    const sortedCats = [...allCategories]
+      .filter((c) => (counts.get(c.id) || 0) > 0)
+      .sort((a, b) => (counts.get(b.id) || 0) - (counts.get(a.id) || 0));
+
+    const tabs = [
+      { id: 'all', name: '全部章节', count: activeRecords.length },
+      ...sortedCats.map((c) => ({ id: c.id, name: c.name, count: counts.get(c.id) || 0 })),
+    ];
+
+    els.categoryTabs.innerHTML = tabs
+      .map(
+        (t) => `
+        <button
+          type="button"
+          class="cat-tab"
+          role="tab"
+          data-cat="${escapeHtml(t.id)}"
+          aria-selected="${state.categoryId === t.id ? 'true' : 'false'}"
+        >${escapeHtml(t.name)}<span class="cat-tab-count">${t.count}</span></button>`
+      )
+      .join('');
+  }
+
+  function renderEntry(r, favSet, madeMap, showCat) {
+    const cats = (r.recipeCategory || []).map((c) => c.name).join(' / ');
+    const timeText = formatTimeParts(r.totalTime).main;
+    const kcal = parseCalories(r);
+    const servings = r.recipeServings ? `${r.recipeServings} 人份` : '';
+    const isFav = favSet.has(r.legacyId);
+    const isMade = Boolean(madeMap[r.legacyId]);
+
+    const metaParts = [];
+    if (showCat && cats) metaParts.push(`<span class="meta-cat">${escapeHtml(cats)}</span>`);
+    if (timeText) metaParts.push(`<span>${escapeHtml(timeText)}</span>`);
+    if (servings) metaParts.push(`<span>${escapeHtml(servings)}</span>`);
+    if (kcal != null) metaParts.push(`<span>${kcal} kcal</span>`);
+
+    const flags = [];
+    if (isFav) flags.push('<span class="flag-fav">★</span>');
+    if (isMade) flags.push('<span class="flag-made">做过</span>');
+
+    return `
+      <a class="menu-entry" href="/g/family/r/${encodeURIComponent(r.slug)}/">
+        <div class="menu-entry-top">
+          <h3 class="menu-entry-title">${escapeHtml(r.name)}</h3>
+          ${flags.length ? `<span class="menu-entry-flags">${flags.join('')}</span>` : ''}
+        </div>
+        ${r.description ? `<p class="menu-entry-desc">${escapeHtml(r.description)}</p>` : ''}
+        ${metaParts.length ? `<div class="menu-entry-meta">${metaParts.join('')}</div>` : ''}
+      </a>`;
+  }
+
+  function render() {
+    const local = readLocalState();
+    const favSet = new Set(local.favorites || []);
+    const madeMap = local.made || {};
+    const activeRecords = getActiveRecords(local);
+
+    if (!currentSpotlight) {
+      pickSpotlight(activeRecords, true);
+    }
+
+    const favCount = activeRecords.filter((r) => favSet.has(r.legacyId)).length;
+    const madeCount = activeRecords.filter((r) => Boolean(madeMap[r.legacyId])).length;
+
+    els.totalBadge.textContent = `${activeRecords.length} 道私房菜`;
+    els.viewCountAll.textContent = String(activeRecords.length);
+    els.viewCountFav.textContent = String(favCount);
+    els.viewCountMade.textContent = String(madeCount);
+
+    for (const btn of els.viewButtons) {
+      btn.setAttribute('aria-pressed', btn.dataset.view === state.view ? 'true' : 'false');
+    }
+
+    renderCategoryTabs(activeRecords);
+
+    let list = activeRecords.filter((r) => {
+      if (state.view === 'favorites' && !favSet.has(r.legacyId)) return false;
+      if (state.view === 'made' && !madeMap[r.legacyId]) return false;
+      if (state.view === 'unmade' && madeMap[r.legacyId]) return false;
+      if (
+        state.categoryId !== 'all' &&
+        !(r.recipeCategory || []).some((c) => c.id === state.categoryId)
+      ) {
+        return false;
+      }
+      if (state.query.trim() && rankSearch(r, state.query) === 0) return false;
+      return true;
+    });
+
+    if (state.sort === 'name') {
+      list.sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'));
+    } else if (state.sort === 'calories') {
+      list.sort((a, b) => {
+        const ca = parseCalories(a);
+        const cb = parseCalories(b);
+        if (ca == null && cb == null) return 0;
+        if (ca == null) return 1;
+        if (cb == null) return -1;
+        return ca - cb;
+      });
+    } else if (state.sort === 'made') {
+      list.sort((a, b) =>
+        String(madeMap[b.legacyId] || '').localeCompare(String(madeMap[a.legacyId] || ''))
+      );
+    } else {
+      list.sort((a, b) =>
+        String(b.updatedAt || b.createdAt || b.dateAdded || '').localeCompare(
+          String(a.updatedAt || a.createdAt || a.dateAdded || '')
+        )
+      );
+    }
+
+    if (state.query.trim()) {
+      list.sort((a, b) => rankSearch(b, state.query) - rankSearch(a, state.query));
+    }
+
+    if (list.length === 0) {
+      els.ledger.innerHTML = `
+        <div class="empty-state">
+          <p>当前筛选条件下没有匹配的菜谱。</p>
+          <button type="button" class="empty-state-action" id="reset-filters">重置筛选条件</button>
+        </div>`;
+      const resetBtn = document.getElementById('reset-filters');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state.view = 'all';
+          state.categoryId = 'all';
+          state.query = '';
+          els.searchInput.value = '';
+          els.searchClear.hidden = true;
+          render();
+        });
+      }
+      return;
+    }
+
+    const useChapters = state.categoryId === 'all' && !state.query.trim() && state.sort === 'updated';
+
+    if (useChapters) {
+      const grouped = new Map();
+      for (const r of list) {
+        const catName = (r.recipeCategory && r.recipeCategory[0] && r.recipeCategory[0].name) || '其他';
+        if (!grouped.has(catName)) grouped.set(catName, []);
+        grouped.get(catName).push(r);
+      }
+
+      const chapterOrder = ['主菜', '配菜', '主食', '汤羹', '早餐', '点心', '酱料', '抹酱', '饮品'];
+      const sortedNames = [...grouped.keys()].sort((a, b) => {
+        const ia = chapterOrder.indexOf(a);
+        const ib = chapterOrder.indexOf(b);
+        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      });
+
+      els.ledger.innerHTML = sortedNames
+        .map((catName) => {
+          const items = grouped.get(catName);
+          const en = (CATEGORY_META[catName] && CATEGORY_META[catName].en) || 'Archive';
+          return `
+            <section class="chapter-section" aria-label="${escapeHtml(catName)}">
+              <div class="chapter-head">
+                <h2 class="section-h2">
+                  <span class="section-dot" aria-hidden="true">•</span>
+                  <span>${escapeHtml(catName)}</span>
+                  <span class="section-en">/ ${escapeHtml(en)}</span>
+                </h2>
+                <span class="chapter-count">${items.length} 道</span>
+              </div>
+              <div class="menu-grid">
+                ${items.map((r) => renderEntry(r, favSet, madeMap, false)).join('')}
+              </div>
+            </section>`;
+        })
+        .join('');
+    } else {
+      const activeCat = allCategories.find((c) => c.id === state.categoryId);
+      const heading = activeCat
+        ? activeCat.name
+        : state.query.trim()
+        ? `搜索「${state.query.trim()}」`
+        : '全部菜谱';
+      const en = activeCat
+        ? (CATEGORY_META[activeCat.name] && CATEGORY_META[activeCat.name].en) || 'Archive'
+        : 'Search Results';
+
+      els.ledger.innerHTML = `
+        <section class="chapter-section">
+          <div class="chapter-head">
+            <h2 class="section-h2">
+              <span class="section-dot" aria-hidden="true">•</span>
+              <span>${escapeHtml(heading)}</span>
+              <span class="section-en">/ ${escapeHtml(en)}</span>
+            </h2>
+            <span class="chapter-count">${list.length} 道</span>
+          </div>
+          <div class="menu-grid">
+            ${list.map((r) => renderEntry(r, favSet, madeMap, !activeCat)).join('')}
+          </div>
+        </section>`;
+    }
+  }
+
+  for (const btn of els.viewButtons) {
+    btn.addEventListener('click', () => {
+      state.view = btn.dataset.view;
+      render();
+    });
+  }
+
+  els.categoryTabs.addEventListener('click', (e) => {
+    const tab = e.target.closest('.cat-tab');
+    if (!tab) return;
+    state.categoryId = tab.dataset.cat;
+    render();
+  });
+
+  els.searchInput.addEventListener('input', () => {
+    state.query = els.searchInput.value;
+    els.searchClear.hidden = state.query.length === 0;
+    render();
+  });
+
+  els.searchClear.addEventListener('click', () => {
+    state.query = '';
+    els.searchInput.value = '';
+    els.searchClear.hidden = true;
+    els.searchInput.focus();
+    render();
+  });
+
+  els.sortSelect.addEventListener('change', () => {
+    state.sort = els.sortSelect.value;
+    render();
+  });
+
+  els.shuffleBtn.addEventListener('click', () => {
+    const local = readLocalState();
+    pickSpotlight(getActiveRecords(local), false);
+  });
+
+  render();
+})();

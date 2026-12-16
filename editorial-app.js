@@ -226,12 +226,6 @@
     els.spotlightSubtitle.textContent = `今日一菜 · ${catName} / ${catEn}`;
     els.spotlightDesc.textContent = pick.description || '按家庭口味校准克数与火候，打开即可下厨。';
 
-    const mobilePickLink = document.getElementById('mobile-pick-link');
-    if (mobilePickLink) {
-      mobilePickLink.textContent = pick.name;
-      mobilePickLink.href = href;
-    }
-
     const timeParts = formatTimeParts(pick.totalTime);
     const timeText = timeParts.main || '视火候调整';
     const timeSub = timeParts.detail || 'Prep & Cook';
@@ -312,6 +306,26 @@
       .join('');
   }
 
+  function extractMainIngredients(recipe) {
+    const items = recipe.recipeIngredient || [];
+    const skip = /^(盐|食盐|清水|水|冷水|热水|开水|食用油|植物油|油|白胡椒|黑胡椒|料酒|生抽|老抽|淀粉|玉米淀粉|糖|白糖|白砂糖)$/;
+    const names = [];
+    for (const item of items) {
+      let name = (item.food && item.food.name) || '';
+      if (!name) {
+        const raw = String(item.display || item.note || item.originalText || '').trim();
+        name = raw
+          .replace(/^[\d.\-~～–]+\s*(g|kg|ml|mL|L|克|毫升|升|个|块|片|根|瓣|勺|大勺|小勺|茶匙|汤匙|碗|杯|把|棵|只|条|粒|段|张|袋|盒|瓶|斤|两)?\s*/i, '')
+          .replace(/[（(].*$/, '')
+          .trim();
+      }
+      if (!name || name.length > 10 || skip.test(name)) continue;
+      if (!names.includes(name)) names.push(name);
+      if (names.length >= 4) break;
+    }
+    return names.join(' · ');
+  }
+
   function renderEntry(r, favSet, madeMap, showCat) {
     const cats = (r.recipeCategory || []).map((c) => c.name).join(' / ');
     const timeText = formatTimeParts(r.totalTime).main;
@@ -320,6 +334,7 @@
     const isFav = favSet.has(r.legacyId);
     const isMade = Boolean(madeMap[r.legacyId]);
     const remotePhoto = resolveRemotePhoto(r);
+    const mainIngs = extractMainIngredients(r);
 
     const metaParts = [];
     if (showCat && cats) metaParts.push(`<span class="meta-cat">${escapeHtml(cats)}</span>`);
@@ -333,34 +348,39 @@
     if (isFav) flags.push('<span class="flag-fav">★</span>');
     if (isMade) flags.push('<span class="flag-made">做过</span>');
 
-    const asideHtml = remotePhoto
-      ? `<img class="menu-entry-thumb" src="${escapeHtml(remotePhoto)}" alt="${escapeHtml(r.name)}" width="68" height="68" loading="lazy">`
-      : `<span class="menu-entry-arrow" aria-hidden="true">&rarr;</span>`;
+    const hasPhotoClass = remotePhoto ? ' has-photo' : '';
+    const photoHtml = remotePhoto
+      ? `<div class="menu-entry-photo"><img src="${escapeHtml(remotePhoto)}" alt="${escapeHtml(r.name)}" width="248" height="186" loading="lazy"></div>`
+      : '';
 
     return `
-      <a class="menu-entry" href="/g/family/r/${encodeURIComponent(r.slug)}/" data-entry-slug="${escapeHtml(r.slug)}">
+      <a class="menu-entry${hasPhotoClass}" href="/g/family/r/${encodeURIComponent(r.slug)}/" data-entry-slug="${escapeHtml(r.slug)}">
+        <div class="menu-entry-media" data-entry-media="${escapeHtml(r.slug)}">${photoHtml}</div>
         <div class="menu-entry-main">
           <div class="menu-entry-top">
             <h3 class="menu-entry-title">${escapeHtml(r.name)}</h3>
             ${flags.length ? `<span class="menu-entry-flags">${flags.join('')}</span>` : ''}
           </div>
+          ${mainIngs ? `<p class="menu-entry-ings">${escapeHtml(mainIngs)}</p>` : ''}
           ${metaParts.length ? `<div class="menu-entry-meta">${metaHtml}</div>` : ''}
         </div>
-        <div class="menu-entry-aside" data-entry-aside="${escapeHtml(r.slug)}">${asideHtml}</div>
+        <span class="menu-entry-arrow" aria-hidden="true">&rarr;</span>
       </a>`;
   }
 
   async function hydrateEntryThumbnails() {
     const store = window.FamilyPhotoStore;
     if (!store) return;
-    const slots = Array.from(els.ledger.querySelectorAll('[data-entry-aside]'));
+    const slots = Array.from(els.ledger.querySelectorAll('[data-entry-media]'));
     await Promise.all(
-      slots.map(async (aside) => {
-        const slug = aside.dataset.entryAside;
+      slots.map(async (media) => {
+        const slug = media.dataset.entryMedia;
         if (!slug) return;
         const localPhoto = await store.getPhoto(slug);
-        if (localPhoto && aside.isConnected) {
-          aside.innerHTML = `<img class="menu-entry-thumb" src="${escapeHtml(localPhoto)}" alt="" width="68" height="68" loading="lazy">`;
+        if (localPhoto && media.isConnected) {
+          const entry = media.closest('.menu-entry');
+          if (entry) entry.classList.add('has-photo');
+          media.innerHTML = `<div class="menu-entry-photo"><img src="${escapeHtml(localPhoto)}" alt="" width="248" height="186" loading="lazy"></div>`;
         }
       })
     );
@@ -561,21 +581,30 @@
 
   els.sortSelect.addEventListener('change', () => {
     state.sort = els.sortSelect.value;
+    document.querySelectorAll('[data-sort-tab]').forEach((t) => {
+      t.setAttribute('aria-selected', t.dataset.sortTab === state.sort ? 'true' : 'false');
+    });
     render();
   });
+
+  const mobileSortTabs = document.getElementById('mobile-sort-tabs');
+  if (mobileSortTabs) {
+    mobileSortTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-sort-tab]');
+      if (!btn) return;
+      state.sort = btn.dataset.sortTab;
+      els.sortSelect.value = state.sort;
+      mobileSortTabs.querySelectorAll('[data-sort-tab]').forEach((t) => {
+        t.setAttribute('aria-selected', t === btn ? 'true' : 'false');
+      });
+      render();
+    });
+  }
 
   els.shuffleBtn.addEventListener('click', () => {
     const local = readLocalState();
     pickSpotlight(getActiveRecords(local), false);
   });
-
-  const mobileShuffleBtn = document.getElementById('mobile-shuffle-btn');
-  if (mobileShuffleBtn) {
-    mobileShuffleBtn.addEventListener('click', () => {
-      const local = readLocalState();
-      pickSpotlight(getActiveRecords(local), false);
-    });
-  }
 
   render();
 })();

@@ -339,7 +339,6 @@
     const metaParts = [];
     if (showCat && cats) metaParts.push(`<span class="meta-cat">${escapeHtml(cats)}</span>`);
     if (timeText) metaParts.push(`<span>${escapeHtml(timeText)}</span>`);
-    if (servings) metaParts.push(`<span>${escapeHtml(servings)}</span>`);
     if (kcal != null) metaParts.push(`<span>${kcal} kcal</span>`);
 
     const metaHtml = metaParts.join('<span class="meta-sep" aria-hidden="true">·</span>');
@@ -361,7 +360,6 @@
             <h3 class="menu-entry-title">${escapeHtml(r.name)}</h3>
             ${flags.length ? `<span class="menu-entry-flags">${flags.join('')}</span>` : ''}
           </div>
-          ${mainIngs ? `<p class="menu-entry-ings">${escapeHtml(mainIngs)}</p>` : ''}
           ${metaParts.length ? `<div class="menu-entry-meta">${metaHtml}</div>` : ''}
         </div>
         <span class="menu-entry-arrow" aria-hidden="true">&rarr;</span>

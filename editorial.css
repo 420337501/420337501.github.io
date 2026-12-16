@@ -1804,25 +1804,35 @@ img {
   }
 
   .menu-entry.has-photo {
-    padding: 10px 12px 10px 10px;
+    padding: 10px 14px 10px 10px;
     gap: 14px;
-    align-items: stretch;
+    align-items: center;
+  }
+
+  .menu-entry.has-photo .menu-entry-media {
+    display: flex;
+    align-items: center;
   }
 
   .menu-entry.has-photo .menu-entry-photo {
-    width: 148px;
-    height: 112px;
-    border-radius: 10px;
+    width: 144px;
+    height: 104px;
+    border-radius: 9px;
   }
 
   .menu-entry.has-photo .menu-entry-main {
-    justify-content: space-between;
-    padding: 3px 0;
+    justify-content: center;
+    gap: 8px;
+    padding: 0;
   }
 
   .menu-entry.has-photo .menu-entry-title {
     font-size: 1.0625rem;
-    line-height: 1.35;
+    line-height: 1.38;
+  }
+
+  .menu-entry.has-photo:hover {
+    padding-left: 10px;
   }
 
   .menu-entry-title {

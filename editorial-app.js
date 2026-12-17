@@ -227,7 +227,7 @@
     els.spotlightDesc.textContent = pick.description || '按家庭口味校准克数与火候，打开即可下厨。';
 
     const timeParts = formatTimeParts(pick.totalTime);
-    const timeText = timeParts.main || '视火候调整';
+    const timeText = formatListTime(pick.totalTime) || '视火候调整';
     const timeSub = timeParts.detail || 'Prep & Cook';
     const servingsText = pick.recipeServings ? `${pick.recipeServings} 人份` : '家庭份';
     const kcal = parseCalories(pick);

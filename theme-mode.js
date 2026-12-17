@@ -34,7 +34,7 @@
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-color-scheme', theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#181614' : '#F4F0E8');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#181614' : '#EAE4D8');
     syncButtons(theme);
   }
 

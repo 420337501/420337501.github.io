@@ -338,7 +338,7 @@
     if (hm) {
       return `${Math.round(parseFloat(hm[1]) * 60 + parseInt(hm[2], 10))} 分钟`;
     }
-    const hRange = main.match(/(\d+(?:\.\d+)?)\s*[-–~～]\s*(\d+(?:\.\d+)?)\s*(?:小时|hours?)/i);
+    const hRange = main.match(/(\d+(?:\.\d+)?)\s*[-–—~～]\s*(\d+(?:\.\d+)?)\s*(?:小时|hours?)/i);
     if (hRange) {
       return `${Math.round(parseFloat(hRange[1]) * 60)}–${Math.round(parseFloat(hRange[2]) * 60)} 分钟`;
     }
@@ -346,7 +346,7 @@
     if (hOnly) {
       return `${Math.round(parseFloat(hOnly[1]) * 60)} 分钟`;
     }
-    const mRange = main.match(/(\d+)\s*[-–~～]\s*(\d+)\s*(?:分钟|分|minutes?)/i);
+    const mRange = main.match(/(\d+)\s*[-–—~～]\s*(\d+)\s*(?:分钟|分|minutes?)/i);
     if (mRange) {
       return `${mRange[1]}–${mRange[2]} 分钟`;
     }

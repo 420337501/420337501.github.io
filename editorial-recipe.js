@@ -76,6 +76,37 @@
     return { main: text, detail: '' };
   }
 
+  function formatListTime(raw) {
+    if (!raw) return '';
+    const main = formatTimeParts(raw).main;
+    if (!main) return '';
+    if (/天|day/i.test(main)) {
+      const dm = main.match(/(\d+)\s*天/);
+      return dm ? `${dm[1]}天+` : '5天+';
+    }
+    const hm = main.match(/(\d+(?:\.\d+)?)\s*(?:小时|hours?)\s*(\d+)\s*(?:分钟|分|minutes?)/i);
+    if (hm) {
+      return `${Math.round(parseFloat(hm[1]) * 60 + parseInt(hm[2], 10))} 分钟`;
+    }
+    const hRange = main.match(/(\d+(?:\.\d+)?)\s*[-–—~～]\s*(\d+(?:\.\d+)?)\s*(?:小时|hours?)/i);
+    if (hRange) {
+      return `${Math.round(parseFloat(hRange[1]) * 60)}–${Math.round(parseFloat(hRange[2]) * 60)} 分钟`;
+    }
+    const hOnly = main.match(/(\d+(?:\.\d+)?)\s*(?:小时|hours?)/i);
+    if (hOnly) {
+      return `${Math.round(parseFloat(hOnly[1]) * 60)} 分钟`;
+    }
+    const mRange = main.match(/(\d+)\s*[-–—~～]\s*(\d+)\s*(?:分钟|分|minutes?)/i);
+    if (mRange) {
+      return `${mRange[1]}–${mRange[2]} 分钟`;
+    }
+    const mOnly = main.match(/(\d+)\s*(?:分钟|分|minutes?)/i);
+    if (mOnly) {
+      return `${mOnly[1]} 分钟`;
+    }
+    return main;
+  }
+
   function formatDate(iso) {
     if (!iso) return '';
     const m = String(iso).match(/^(\d{4}-\d{2}-\d{2})/);
@@ -281,7 +312,7 @@
     const catEn = (CATEGORY_META[catName] && CATEGORY_META[catName].en) || 'Home Recipe';
     const allCats = (recipe.recipeCategory || []).map((c) => c.name).join(' / ') || catName;
     const timeParts = formatTimeParts(recipe.totalTime);
-    const timeText = timeParts.main || '视火候调整';
+    const timeText = formatListTime(recipe.totalTime) || '视火候调整';
     const timeSub = timeParts.detail || 'Prep & Cook';
     const servingsText = recipe.recipeServings ? `${recipe.recipeServings} 人份` : '家庭份';
     const updatedText = formatDate(recipe.updatedAt || recipe.dateAdded);

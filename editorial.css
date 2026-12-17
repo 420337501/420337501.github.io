@@ -5,25 +5,25 @@
    ========================================================================== */
 
 :root {
-  /* Glazed Clay Editorial Palette (柔和宣纸暖釉) — Low-glare warm parchment */
-  --bg: #EAE4D8;
-  --surface: #E0D8C9;
-  --surface-elevated: #F1ECE2;
-  --card-paper: #F3EFE6;
-  --header-bg: rgba(234, 228, 216, 0.95);
-  --border: rgba(43, 36, 31, 0.09);
-  --border-strong: rgba(43, 36, 31, 0.22);
+  /* Crisp Warm Linen & Glazed Clay Palette (清透暖亚麻) */
+  --bg: #F7F5F0;
+  --surface: #EDE9E0;
+  --surface-elevated: #FFFDF9;
+  --card-paper: #FFFDF9;
+  --header-bg: rgba(247, 245, 240, 0.95);
+  --border: rgba(31, 31, 31, 0.08);
+  --border-strong: rgba(31, 31, 31, 0.18);
 
-  --ink: #2B241F;
-  --ink-strong: #201A16;
-  --ink-secondary: #433B35;
-  --ink-muted: #6A5F56;
+  --ink: #1F1F1F;
+  --ink-strong: #1F1F1F;
+  --ink-secondary: #4A453F;
+  --ink-muted: #76716A;
 
   --accent: #96452A;
-  --accent-tint: rgba(150, 69, 42, 0.095);
+  --accent-tint: rgba(150, 69, 42, 0.085);
   --accent-warm: #96452A;
   --done-sage: #475F43;
-  --on-accent: #F6F2EA;
+  --on-accent: #FFFDF9;
 
   /* Typography: 2 families only + tabular-nums */
   --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
@@ -149,7 +149,7 @@ img {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -189,7 +189,7 @@ img {
   font-size: 1.5rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--ink-strong);
+  color: var(--ink);
   white-space: nowrap;
   line-height: 1.15;
   transition: opacity var(--dur) var(--ease-out);
@@ -349,7 +349,7 @@ img {
   aspect-ratio: 3 / 2;
   background-color: var(--surface);
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(38, 37, 34, 0.08);
 }
 
 .hero-photo-frame.is-empty {
@@ -437,10 +437,10 @@ img {
 }
 
 .photo-mini-btn {
-  border: 1px solid var(--border-strong);
-  background-color: var(--header-bg);
+  border: 1px solid rgba(38, 37, 34, 0.2);
+  background-color: rgba(247, 246, 242, 0.92);
   backdrop-filter: blur(6px);
-  color: var(--ink-strong);
+  color: var(--ink);
   font-size: var(--text-sm);
   font-weight: 500;
   padding: 4px 10px;
@@ -471,7 +471,7 @@ img {
   font-weight: 600;
   line-height: 1.28;
   letter-spacing: -0.01em;
-  color: var(--ink-strong);
+  color: var(--ink);
 }
 
 .hero-title a {
@@ -556,7 +556,7 @@ img {
   padding: 9px 18px;
   border: 1px solid var(--accent);
   background-color: var(--accent);
-  color: var(--on-accent);
+  color: var(--surface-elevated);
   font-size: var(--text-sm);
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -612,19 +612,15 @@ img {
 }
 
 .action-toggle[aria-pressed="true"].is-fav {
-  border-color: var(--accent);
-  background-color: var(--accent-tint);
-  color: var(--accent);
+  border-color: var(--accent-warm);
+  background-color: rgba(138, 107, 74, 0.09);
+  color: var(--accent-warm);
 }
 
 .action-toggle[aria-pressed="true"].is-made {
   border-color: var(--done-sage);
-  background-color: rgba(71, 95, 67, 0.11);
+  background-color: rgba(74, 98, 70, 0.09);
   color: var(--done-sage);
-}
-
-:root[data-color-scheme="dark"] .action-toggle[aria-pressed="true"].is-made {
-  background-color: rgba(125, 160, 120, 0.16);
 }
 
 .action-toggle[aria-pressed="true"].is-wake {
@@ -697,7 +693,7 @@ img {
 }
 
 .search-input:focus {
-  border-bottom-color: var(--accent);
+  border-bottom-color: var(--ink);
   outline: none;
 }
 
@@ -753,7 +749,7 @@ img {
 }
 
 .sort-select:focus {
-  border-bottom-color: var(--accent);
+  border-bottom-color: var(--ink);
   outline: none;
 }
 
@@ -831,7 +827,7 @@ img {
   font-size: var(--text-heading);
   font-weight: 600;
   letter-spacing: 0.03em;
-  color: var(--ink-strong);
+  color: var(--ink);
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
@@ -895,16 +891,17 @@ img {
 }
 
 .section-en {
-  font-size: var(--text-sm);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
   font-weight: 400;
   color: var(--ink-muted);
-  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 .chapter-count {
   font-size: var(--text-sm);
-  color: var(--accent);
-  font-weight: 500;
+  color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -927,7 +924,7 @@ img {
 }
 
 .menu-entry:hover {
-  background-color: var(--card-paper);
+  background-color: var(--surface);
   padding-left: 14px;
 }
 
@@ -952,7 +949,7 @@ img {
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.45;
-  color: var(--ink-strong);
+  color: var(--ink);
   transition: color var(--dur) var(--ease-out);
 }
 
@@ -998,6 +995,16 @@ img {
   font-weight: 500;
 }
 
+.meta-time {
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.meta-kcal {
+  color: var(--ink-muted);
+  opacity: 0.85;
+}
+
 .menu-entry-aside {
   flex-shrink: 0;
   display: inline-flex;
@@ -1009,7 +1016,7 @@ img {
   width: 68px;
   height: 68px;
   object-fit: cover;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(38, 37, 34, 0.08);
   background-color: var(--surface);
 }
 
@@ -1088,7 +1095,7 @@ img {
 .segmented-item[aria-pressed="true"],
 .segmented-item.is-active {
   background-color: var(--accent);
-  color: var(--on-accent);
+  color: var(--surface-elevated);
 }
 
 #sec-ingredients,
@@ -1243,13 +1250,13 @@ img {
 }
 
 .ing-name {
-  color: var(--ink-strong);
+  color: var(--ink);
   transition: color var(--dur) var(--ease-out);
 }
 
 .ing-amount {
-  font-weight: 600;
-  color: var(--accent);
+  font-weight: 500;
+  color: var(--ink-secondary);
   white-space: nowrap;
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
@@ -1363,7 +1370,7 @@ img {
 }
 
 .step-item:hover {
-  background-color: var(--card-paper);
+  background-color: rgba(239, 236, 228, 0.55);
 }
 
 .step-item.is-active {
@@ -1378,9 +1385,9 @@ img {
 .step-num {
   font-family: var(--font-sans);
   font-size: var(--text-heading);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.4;
-  color: var(--accent);
+  color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
   transition: color var(--dur) var(--ease-out);
 }
@@ -1402,14 +1409,14 @@ img {
   margin: 0 0 6px;
   font-size: var(--text-body);
   font-weight: 600;
-  color: var(--ink-strong);
+  color: var(--ink);
   line-height: 1.5;
 }
 
 .step-text {
   margin: 0;
   font-size: var(--text-body);
-  color: var(--ink);
+  color: var(--ink-secondary);
   line-height: 1.88;
   max-width: 60ch;
   white-space: pre-line;
@@ -1616,6 +1623,16 @@ img {
 
   .header-nav .nav-zh {
     font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+
+  .header-nav .nav-tab::after {
+    display: none;
+  }
+
+  .header-nav .nav-tab[aria-pressed="true"] .nav-zh {
+    color: var(--ink-strong);
+    font-weight: 600;
   }
 
   .nav-en {
@@ -1682,7 +1699,7 @@ img {
 
   .search-row {
     flex-wrap: nowrap;
-    gap: 0;
+    gap: 8px;
   }
 
   .search-box {
@@ -1695,7 +1712,7 @@ img {
 
   .search-input {
     height: 40px;
-    padding: 0 34px 0 38px;
+    padding: 0 32px 0 38px;
     background-color: var(--card-paper);
     border: 1px solid var(--border);
     border-radius: 999px;
@@ -1706,50 +1723,33 @@ img {
   }
 
   .sort-control {
+    display: inline-flex;
+    width: auto;
+    gap: 0;
+  }
+
+  .sort-control span {
     display: none;
   }
 
-  /* Xiachufang-style horizontal sort tabs */
+  .sort-select {
+    height: 40px;
+    max-width: 102px;
+    padding: 0 10px;
+    background-color: var(--card-paper);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--ink-secondary);
+  }
+
   .mobile-sort-tabs {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    padding: 2px 4px 0;
+    display: none !important;
   }
 
-  .mobile-sort-tab {
-    border: 0;
-    background: transparent;
-    padding: 6px 0 8px;
-    font-size: var(--text-body);
-    font-weight: 400;
-    color: var(--ink-muted);
-    position: relative;
-    white-space: nowrap;
-    transition: color var(--dur) var(--ease-out);
-  }
-
-  .mobile-sort-tab[aria-selected="true"] {
-    color: var(--ink-strong);
-    font-weight: 600;
-  }
-
-  .mobile-sort-tab[aria-selected="true"]::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    width: 22px;
-    height: 2.5px;
-    border-radius: 2px;
-    background-color: var(--accent);
-    transform: translateX(-50%);
-  }
-
-  /* Horizontal pill category chips */
+  /* Horizontal pill category chips (kept original accent style) */
   .category-tabs {
     gap: 8px;
-    padding: 2px 16px 4px 0;
+    padding: 2px 16px 2px 0;
     -webkit-mask-image: linear-gradient(to right, #000 90%, transparent);
     mask-image: linear-gradient(to right, #000 90%, transparent);
   }
@@ -1773,7 +1773,7 @@ img {
     opacity: 0.85;
   }
 
-  /* Zero-divider floating recipe cards (adaptive left-photo or clean text card) */
+  /* Zero-divider floating recipe cards */
   .archive-chapters {
     margin-top: 18px;
     gap: 24px;
@@ -1785,8 +1785,8 @@ img {
   }
 
   .chapter-count {
-    color: var(--accent);
-    font-weight: 500;
+    color: var(--ink-muted);
+    font-weight: 400;
   }
 
   .menu-grid {
@@ -1832,7 +1832,8 @@ img {
   }
 
   .menu-entry.has-photo .menu-entry-title {
-    font-size: 1.0625rem;
+    font-size: 1.03125rem;
+    font-weight: 500;
     line-height: 1.38;
   }
 
@@ -1842,9 +1843,9 @@ img {
 
   .menu-entry-title {
     font-size: 1.03125rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--ink-strong);
-    line-height: 1.38;
+    line-height: 1.4;
   }
 
   .menu-entry-ings {

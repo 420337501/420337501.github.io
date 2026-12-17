@@ -326,20 +326,49 @@
     return names.join(' · ');
   }
 
+  function formatListTime(raw) {
+    if (!raw) return '';
+    const main = formatTimeParts(raw).main;
+    if (!main) return '';
+    if (/天|day/i.test(main)) {
+      const dm = main.match(/(\d+)\s*天/);
+      return dm ? `${dm[1]}天+` : '5天+';
+    }
+    const hm = main.match(/(\d+(?:\.\d+)?)\s*(?:小时|hours?)\s*(\d+)\s*(?:分钟|分|minutes?)/i);
+    if (hm) {
+      return `${Math.round(parseFloat(hm[1]) * 60 + parseInt(hm[2], 10))} 分钟`;
+    }
+    const hRange = main.match(/(\d+(?:\.\d+)?)\s*[-–~～]\s*(\d+(?:\.\d+)?)\s*(?:小时|hours?)/i);
+    if (hRange) {
+      return `${Math.round(parseFloat(hRange[1]) * 60)}–${Math.round(parseFloat(hRange[2]) * 60)} 分钟`;
+    }
+    const hOnly = main.match(/(\d+(?:\.\d+)?)\s*(?:小时|hours?)/i);
+    if (hOnly) {
+      return `${Math.round(parseFloat(hOnly[1]) * 60)} 分钟`;
+    }
+    const mRange = main.match(/(\d+)\s*[-–~～]\s*(\d+)\s*(?:分钟|分|minutes?)/i);
+    if (mRange) {
+      return `${mRange[1]}–${mRange[2]} 分钟`;
+    }
+    const mOnly = main.match(/(\d+)\s*(?:分钟|分|minutes?)/i);
+    if (mOnly) {
+      return `${mOnly[1]} 分钟`;
+    }
+    return main;
+  }
+
   function renderEntry(r, favSet, madeMap, showCat) {
     const cats = (r.recipeCategory || []).map((c) => c.name).join(' / ');
-    const timeText = formatTimeParts(r.totalTime).main;
+    const timeText = formatListTime(r.totalTime);
     const kcal = parseCalories(r);
-    const servings = r.recipeServings ? `${r.recipeServings}人份` : '';
     const isFav = favSet.has(r.legacyId);
     const isMade = Boolean(madeMap[r.legacyId]);
     const remotePhoto = resolveRemotePhoto(r);
-    const mainIngs = extractMainIngredients(r);
 
     const metaParts = [];
     if (showCat && cats) metaParts.push(`<span class="meta-cat">${escapeHtml(cats)}</span>`);
-    if (timeText) metaParts.push(`<span>${escapeHtml(timeText)}</span>`);
-    if (kcal != null) metaParts.push(`<span>${kcal} kcal</span>`);
+    if (timeText) metaParts.push(`<span class="meta-time">${escapeHtml(timeText)}</span>`);
+    if (kcal != null) metaParts.push(`<span class="meta-kcal">${kcal} kcal</span>`);
 
     const metaHtml = metaParts.join('<span class="meta-sep" aria-hidden="true">·</span>');
 
@@ -499,14 +528,12 @@
         .map((catName) => {
           const items = grouped.get(catName);
           const en = (CATEGORY_META[catName] && CATEGORY_META[catName].en) || 'Archive';
-          const icon = (CATEGORY_META[catName] && CATEGORY_META[catName].icon) || DEFAULT_CAT_ICON;
           return `
             <section class="chapter-section" aria-label="${escapeHtml(catName)}">
               <div class="chapter-head">
                 <h2 class="section-h2">
-                  <span class="chapter-icon" aria-hidden="true">${icon}</span>
                   <span>${escapeHtml(catName)}</span>
-                  <span class="section-en">/ ${escapeHtml(en)}</span>
+                  <span class="section-en">${escapeHtml(en)}</span>
                 </h2>
                 <span class="chapter-count">${items.length} 道</span>
               </div>
@@ -526,17 +553,13 @@
       const en = activeCat
         ? (CATEGORY_META[activeCat.name] && CATEGORY_META[activeCat.name].en) || 'Archive'
         : 'Search Results';
-      const icon = activeCat
-        ? (CATEGORY_META[activeCat.name] && CATEGORY_META[activeCat.name].icon) || DEFAULT_CAT_ICON
-        : DEFAULT_CAT_ICON;
 
       els.ledger.innerHTML = `
         <section class="chapter-section">
           <div class="chapter-head">
             <h2 class="section-h2">
-              <span class="chapter-icon" aria-hidden="true">${icon}</span>
               <span>${escapeHtml(heading)}</span>
-              <span class="section-en">/ ${escapeHtml(en)}</span>
+              <span class="section-en">${escapeHtml(en)}</span>
             </h2>
             <span class="chapter-count">${list.length} 道</span>
           </div>
@@ -579,25 +602,8 @@
 
   els.sortSelect.addEventListener('change', () => {
     state.sort = els.sortSelect.value;
-    document.querySelectorAll('[data-sort-tab]').forEach((t) => {
-      t.setAttribute('aria-selected', t.dataset.sortTab === state.sort ? 'true' : 'false');
-    });
     render();
   });
-
-  const mobileSortTabs = document.getElementById('mobile-sort-tabs');
-  if (mobileSortTabs) {
-    mobileSortTabs.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-sort-tab]');
-      if (!btn) return;
-      state.sort = btn.dataset.sortTab;
-      els.sortSelect.value = state.sort;
-      mobileSortTabs.querySelectorAll('[data-sort-tab]').forEach((t) => {
-        t.setAttribute('aria-selected', t === btn ? 'true' : 'false');
-      });
-      render();
-    });
-  }
 
   els.shuffleBtn.addEventListener('click', () => {
     const local = readLocalState();

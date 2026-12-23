@@ -3,7 +3,7 @@
 
   const SCHEME_KEY = 'family-color-scheme';
   const SKIN_KEY = 'family-ui-skin';
-  const ASSET_VER = '20261222a';
+  const ASSET_VER = '20261223a';
   const mql = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
 
   function getSavedScheme() {

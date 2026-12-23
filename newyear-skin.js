@@ -163,7 +163,8 @@
       const nums = main.match(/\d+/g);
       return nums && nums.length ? `${nums[0]}天+` : '多日';
     }
-    return main.replace(/^实操\s*约?\s*/, '').replace(/\s+/g, '');
+    const head = main.split(/[，,；;]/)[0].trim();
+    return head.replace(/^(?:实操|准备|约|\s)+/g, '').replace(/\s+/g, '');
   }
 
   function splitDishTitle(rawName) {

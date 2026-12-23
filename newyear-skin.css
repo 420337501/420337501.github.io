@@ -1,0 +1,1284 @@
+/* ==========================================================================
+   Dual-Skin Architecture: 新春年味画报皮肤 (Strictly Scoped to html[data-skin="newyear"])
+   日常素雅版保持 100% 原样，仅在顶栏提供一个轻巧的 .skin-switch-editorial-btn 入口
+   ========================================================================== */
+
+/* Switch button shown ONLY inside the Everyday (日常素雅版) header */
+.skin-switch-editorial-btn {
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid rgba(172, 67, 58, 0.45);
+  background: rgba(172, 67, 58, 0.06);
+  color: #A83C33;
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.skin-switch-editorial-btn:hover {
+  background: #AC433A;
+  border-color: #AC433A;
+  color: #FAF2E2;
+}
+
+:root[data-color-scheme="dark"] .skin-switch-editorial-btn {
+  border-color: rgba(224, 114, 96, 0.48);
+  background: rgba(224, 114, 96, 0.12);
+  color: #E88B7A;
+}
+
+:root[data-color-scheme="dark"] .skin-switch-editorial-btn:hover {
+  background: #AC433A;
+  border-color: #E88B7A;
+  color: #FAF2E2;
+}
+
+@media (max-width: 640px) {
+  .skin-switch-editorial-btn {
+    height: 32px;
+    padding: 0 9px;
+  }
+}
+
+/* Hide New Year root when in Everyday mode; hide Everyday DOM when in New Year mode */
+html:not([data-skin="newyear"]) #newyear-poster-root,
+html:not([data-skin="newyear"]) .ny-toast {
+  display: none !important;
+}
+
+html[data-skin="newyear"] body > :not(#newyear-poster-root):not(.ny-toast) {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Scoped New Year Poster Styles (html[data-skin="newyear"])
+   ========================================================================== */
+html[data-skin="newyear"] {
+  --ny-red: #AC433A;
+  --ny-red-deep: #94342C;
+  --ny-wine: #67231E;
+  --ny-cream: #FAF2E2;
+  --ny-cream-soft: rgba(250, 242, 226, 0.85);
+  --ny-butter: #F5EC9B;
+  --ny-peacock: #1E5C7B;
+
+  --ny-paper: #FAF3E3;
+  --ny-paper-card: #FFFDF7;
+  --ny-paper-ink: #2E1613;
+  --ny-paper-sub: #6E4E46;
+  --ny-paper-muted: #8C6B62;
+  --ny-paper-faint: rgba(103, 35, 30, 0.2);
+  --ny-paper-line: rgba(103, 35, 30, 0.13);
+
+  --ny-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --ny-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+  --ny-h: 1.125rem;
+  --ny-b: 0.9375rem;
+  --ny-s: 0.8125rem;
+
+  --ny-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ny-dur: 180ms;
+
+  background-color: var(--ny-red);
+  color: var(--ny-cream);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-skin="newyear"] body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--ny-red) !important;
+  color: var(--ny-cream) !important;
+  font-family: var(--ny-sans);
+  font-size: var(--ny-b);
+  line-height: 1.6;
+  overflow-x: clip;
+  position: relative;
+}
+
+html[data-skin="newyear"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.14;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+}
+
+#newyear-poster-root {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 224, 178, 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, #B1473E 0%, #AA4138 35%, #A23B33 100%);
+  padding-bottom: 32px;
+}
+
+#newyear-poster-root *,
+#newyear-poster-root *::before,
+#newyear-poster-root *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#newyear-poster-root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#newyear-poster-root button,
+#newyear-poster-root input {
+  font: inherit;
+  color: inherit;
+}
+
+#newyear-poster-root button {
+  cursor: pointer;
+}
+
+#newyear-poster-root img {
+  display: block;
+  max-width: 100%;
+}
+
+#newyear-poster-root .ny-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+#newyear-poster-root .ny-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Top Bar */
+#newyear-poster-root .ny-topbar {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 15px 18px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#newyear-poster-root .ny-brand-mini {
+  font-family: var(--ny-serif);
+  font-size: var(--ny-b);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ny-cream);
+  white-space: nowrap;
+}
+
+#newyear-poster-root .ny-top-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+#newyear-poster-root .ny-shop-pill {
+  border: 0;
+  background: var(--ny-butter);
+  color: var(--ny-wine);
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-family: var(--ny-serif);
+  font-size: var(--ny-s);
+  font-weight: 900;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 1.5px 2px 0 rgba(103, 35, 30, 0.35);
+  transition: transform var(--ny-dur) var(--ny-ease);
+}
+
+#newyear-poster-root .ny-shop-pill:active {
+  transform: translate(1px, 1px);
+}
+
+#newyear-poster-root .ny-skin-btn {
+  border: 1.5px solid rgba(250, 242, 226, 0.55);
+  background: rgba(103, 35, 30, 0.28);
+  color: var(--ny-cream);
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: var(--ny-s);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--ny-dur) var(--ny-ease);
+}
+
+#newyear-poster-root .ny-skin-btn:hover {
+  background: rgba(103, 35, 30, 0.48);
+}
+
+/* Hero Headline Lockup */
+#newyear-poster-root .ny-hero {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 10px 18px 14px;
+  position: relative;
+  text-align: center;
+}
+
+#newyear-poster-root .ny-hero-lockup {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 380px;
+  padding: 8px 20px 6px;
+}
+
+#newyear-poster-root .ny-art-persimmon {
+  position: absolute;
+  width: 48px;
+  height: 44px;
+  pointer-events: none;
+}
+#newyear-poster-root .ny-art-persimmon.is-left {
+  left: 4px;
+  top: 22px;
+  transform: rotate(-8deg);
+}
+#newyear-poster-root .ny-art-persimmon.is-right {
+  right: 4px;
+  top: 16px;
+  transform: rotate(10deg);
+}
+
+#newyear-poster-root .ny-art-wave {
+  position: absolute;
+  width: 24px;
+  height: 68px;
+  bottom: 2px;
+  pointer-events: none;
+}
+#newyear-poster-root .ny-art-wave.is-left { left: 0; }
+#newyear-poster-root .ny-art-wave.is-right { right: 0; }
+
+#newyear-poster-root .ny-hero-en {
+  font-family: var(--ny-serif);
+  font-size: var(--ny-s);
+  color: var(--ny-cream-soft);
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+  text-align: left;
+  padding-left: 46px;
+}
+
+#newyear-poster-root .ny-hero-h1 {
+  margin: 0;
+  font-family: var(--ny-serif);
+  font-weight: 900;
+  color: var(--ny-cream);
+  line-height: 1.15;
+}
+
+#newyear-poster-root .ny-hero-l1 {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  font-size: clamp(2rem, 8.8vw, 2.5rem);
+  letter-spacing: 0.03em;
+}
+
+#newyear-poster-root .ny-nianwei {
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--ny-butter);
+  font-size: clamp(2.65rem, 11.5vw, 3.35rem);
+  line-height: 0.95;
+  position: relative;
+  margin: 0 2px;
+  text-shadow: 2px 3px 0 rgba(103, 35, 30, 0.45);
+}
+
+#newyear-poster-root .ny-nian {
+  display: inline-block;
+  transform: rotate(-7deg) translateY(-4px);
+}
+
+#newyear-poster-root .ny-wei {
+  display: inline-block;
+  transform: rotate(6deg) translateY(2px);
+}
+
+#newyear-poster-root .ny-art-asterisk {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  top: -14px;
+  right: 18px;
+}
+
+#newyear-poster-root .ny-hero-l2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+  flex-wrap: nowrap;
+}
+
+#newyear-poster-root .ny-yanhuo {
+  font-size: clamp(1.95rem, 8.5vw, 2.45rem);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+#newyear-poster-root .ny-butter-sticker {
+  background: var(--ny-butter);
+  color: var(--ny-wine);
+  font-family: var(--ny-serif);
+  font-size: var(--ny-s);
+  font-weight: 700;
+  line-height: 1.32;
+  padding: 5px 10px;
+  border-radius: 7px 11px 9px 6px / 9px 6px 10px 8px;
+  text-align: left;
+  transform: rotate(-1.2deg);
+  box-shadow: 2px 3px 0 rgba(103, 35, 30, 0.35);
+  flex-shrink: 0;
+}
+
+#newyear-poster-root .ny-peacock-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  background: var(--ny-peacock);
+  color: var(--ny-cream);
+  font-family: var(--ny-serif);
+  font-size: var(--ny-b);
+  font-weight: 700;
+  border-radius: 53% 47% 51% 49% / 48% 54% 46% 52%;
+  box-shadow: 1.5px 2px 0 rgba(62, 20, 17, 0.25);
+  flex-shrink: 0;
+}
+
+/* Red Top Stage: Photo-Only Fortune Showcase + Search */
+#newyear-poster-root .ny-red-stage {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 18px 18px;
+}
+
+#newyear-poster-root .ny-fortune {
+  margin: 4px 0 14px;
+  padding: 15px;
+  background: rgba(103, 35, 30, 0.22);
+  border: 1.5px dashed rgba(250, 242, 226, 0.34);
+  border-radius: 16px 20px 18px 15px / 17px 15px 19px 16px;
+}
+
+#newyear-poster-root .ny-fortune-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+#newyear-poster-root .ny-fortune-art {
+  width: 62px;
+  height: 70px;
+  flex-shrink: 0;
+}
+
+#newyear-poster-root .ny-fortune-art.is-clickable {
+  cursor: pointer;
+}
+
+@keyframes ny-shake-lot {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-9deg); }
+  45% { transform: rotate(9deg); }
+  70% { transform: rotate(-5deg); }
+}
+#newyear-poster-root .ny-fortune-art.is-shaking {
+  animation: ny-shake-lot 380ms ease;
+}
+
+#newyear-poster-root .ny-fortune-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+#newyear-poster-root .ny-fortune-title {
+  display: block;
+  margin: 0 0 4px;
+  font-family: var(--ny-serif);
+  font-size: var(--ny-h);
+  font-weight: 900;
+  color: var(--ny-butter);
+}
+
+#newyear-poster-root .ny-fortune-desc {
+  margin: 0;
+  font-size: var(--ny-s);
+  color: var(--ny-cream-soft);
+}
+
+#newyear-poster-root .ny-butter-btn {
+  margin-top: 9px;
+  border: 0;
+  background: var(--ny-butter);
+  color: var(--ny-wine);
+  font-family: var(--ny-serif);
+  font-size: var(--ny-s);
+  font-weight: 900;
+  padding: 6px 14px;
+  border-radius: 8px 11px 7px 10px / 10px 7px 11px 8px;
+  box-shadow: 2px 3px 0 var(--ny-wine);
+  transition: transform var(--ny-dur) var(--ny-ease);
+}
+
+#newyear-poster-root .ny-butter-btn:active {
+  transform: translate(1px, 1px);
+}
+
+#newyear-poster-root .ny-polaroid {
+  display: block;
+  margin-top: 12px;
+  background: var(--ny-cream);
+  padding: 6px;
+  border-radius: 8px 10px 9px 7px;
+  box-shadow: 4px 5px 0 var(--ny-wine);
+  transform: rotate(-0.8deg);
+}
+
+#newyear-poster-root .ny-polaroid img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+#newyear-poster-root .ny-search {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px 12px 9px 11px;
+  border: 1.5px solid rgba(250, 242, 226, 0.5);
+  background: rgba(103, 35, 30, 0.28);
+  color: var(--ny-cream);
+  font-size: var(--ny-b);
+  outline: none;
+}
+
+#newyear-poster-root .ny-search::placeholder {
+  color: rgba(250, 242, 226, 0.72);
+}
+
+#newyear-poster-root .ny-search:focus {
+  border-color: var(--ny-butter);
+  background: rgba(103, 35, 30, 0.44);
+}
+
+/* Rising Warm Cream Menu Sheet (Homepage Lower Half & Detail/Shopping Body) */
+#newyear-poster-root .ny-paper-sheet {
+  background: var(--ny-paper);
+  color: var(--ny-paper-ink);
+  border-radius: 24px 28px 0 0 / 20px 22px 0 0;
+  box-shadow: 0 -8px 26px rgba(82, 24, 19, 0.26);
+  min-height: 58dvh;
+  padding-bottom: 28px;
+}
+
+#newyear-poster-root .ny-sticky-bar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: rgba(250, 243, 227, 0.96);
+  backdrop-filter: blur(8px);
+  border-radius: 24px 28px 0 0 / 20px 22px 0 0;
+  border-bottom: 1px solid var(--ny-paper-line);
+  padding: 12px 18px 10px;
+}
+
+#newyear-poster-root .ny-cats-inner {
+  max-width: 644px;
+  margin: 0 auto;
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+}
+
+#newyear-poster-root .ny-cat-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--ny-paper-line);
+  background: var(--ny-paper-card);
+  color: var(--ny-paper-sub);
+  padding: 5px 12px;
+  border-radius: 8px 10px 9px 7px;
+  font-family: var(--ny-serif);
+  font-size: var(--ny-s);
+  font-weight: 700;
+  transition: background-color var(--ny-dur) var(--ny-ease), color var(--ny-dur) var(--ny-ease);
+}
+
+#newyear-poster-root .ny-cat-btn.active {
+  background: var(--ny-red);
+  border-color: var(--ny-red);
+  color: var(--ny-cream);
+  box-shadow: 1.5px 2px 0 var(--ny-wine);
+}
+
+#newyear-poster-root .ny-paper-body {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 10px 18px 12px;
+}
+
+#newyear-poster-root .ny-chapter {
+  margin-bottom: 20px;
+}
+
+#newyear-poster-root .ny-chapter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1.5px solid rgba(172, 67, 58, 0.28);
+  margin-bottom: 2px;
+}
+
+#newyear-poster-root .ny-chapter-head.is-reverse {
+  flex-direction: row-reverse;
+}
+
+#newyear-poster-root .ny-chapter-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+#newyear-poster-root .ny-chapter-h2 {
+  margin: 0;
+  font-family: var(--ny-serif);
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--ny-red-deep);
+}
+
+#newyear-poster-root .ny-chapter-count {
+  font-size: var(--ny-s);
+  color: var(--ny-paper-muted);
+  font-weight: 600;
+}
+
+#newyear-poster-root .ny-chapter-art {
+  width: 68px;
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#newyear-poster-root .ny-chapter-art svg {
+  position: static;
+  width: 100%;
+  height: 100%;
+  transform: none;
+}
+
+#newyear-poster-root .ny-coil-div {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 0;
+}
+
+#newyear-poster-root .ny-coil-div .ny-art-coil {
+  width: 78px;
+  height: 18px;
+}
+
+/* Homepage With-Photo Anchor Row */
+#newyear-poster-root .ny-dish-photo {
+  padding: 11px 4px;
+  border-bottom: 1px dashed var(--ny-paper-line);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  transition: background-color var(--ny-dur) var(--ny-ease);
+}
+
+#newyear-poster-root .ny-dish-photo:hover,
+#newyear-poster-root .ny-dish-photo:active {
+  background: rgba(172, 67, 58, 0.05);
+}
+
+#newyear-poster-root .ny-thumb {
+  width: 78px;
+  height: 60px;
+  background: #FFFFFF;
+  padding: 3.5px;
+  border: 1px solid var(--ny-paper-line);
+  border-radius: 6px 8px 7px 5px;
+  box-shadow: 2px 3px 0 rgba(103, 35, 30, 0.22);
+  transform: rotate(-1.4deg);
+  flex-shrink: 0;
+}
+
+#newyear-poster-root .ny-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+#newyear-poster-root .ny-photo-title {
+  margin: 0 0 3px;
+  font-family: var(--ny-serif);
+  font-size: var(--ny-h);
+  font-weight: 900;
+  color: var(--ny-paper-ink);
+  line-height: 1.3;
+}
+
+#newyear-poster-root .ny-photo-meta {
+  font-size: var(--ny-s);
+  color: var(--ny-red-deep);
+  font-weight: 600;
+  display: flex;
+  gap: 10px;
+}
+
+/* Homepage Compact Single-Line Text Dish Row */
+#newyear-poster-root .ny-dish-line {
+  padding: 10px 4px;
+  border-bottom: 1px dashed var(--ny-paper-line);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  transition: background-color var(--ny-dur) var(--ny-ease);
+}
+
+#newyear-poster-root .ny-dish-line:hover,
+#newyear-poster-root .ny-dish-line:active {
+  background: rgba(172, 67, 58, 0.05);
+}
+
+#newyear-poster-root .ny-line-left {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+}
+
+#newyear-poster-root .ny-line-name {
+  font-family: var(--ny-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ny-paper-ink);
+  line-height: 1.38;
+}
+
+#newyear-poster-root .ny-line-var {
+  font-size: var(--ny-s);
+  color: var(--ny-paper-muted);
+  font-weight: 400;
+}
+
+#newyear-poster-root .ny-line-dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--ny-paper-faint);
+  min-width: 12px;
+  transform: translateY(-4px);
+}
+
+#newyear-poster-root .ny-line-meta {
+  flex-shrink: 0;
+  font-size: var(--ny-s);
+  color: var(--ny-paper-sub);
+  white-space: nowrap;
+}
+
+/* Detail & Shopping Red Header */
+#newyear-poster-root .ny-detail-head {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 14px 18px 18px;
+}
+
+#newyear-poster-root .ny-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#newyear-poster-root .ny-back-btn {
+  border: 1.5px solid rgba(250, 242, 226, 0.5);
+  background: rgba(103, 35, 30, 0.26);
+  color: var(--ny-cream);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: var(--ny-s);
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+}
+
+#newyear-poster-root .ny-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#newyear-poster-root .ny-detail-h1 {
+  margin: 0 0 6px;
+  font-family: var(--ny-serif);
+  font-size: clamp(1.6rem, 6.2vw, 2.1rem);
+  font-weight: 900;
+  color: var(--ny-cream);
+  line-height: 1.22;
+}
+
+#newyear-poster-root .ny-title-row .ny-art-star {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+#newyear-poster-root .ny-detail-desc {
+  margin: 0 0 12px;
+  font-size: var(--ny-b);
+  color: var(--ny-cream-soft);
+}
+
+#newyear-poster-root .ny-act-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#newyear-poster-root .ny-act-btn {
+  border: 1.5px solid rgba(250, 242, 226, 0.48);
+  background: rgba(103, 35, 30, 0.24);
+  color: var(--ny-cream);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: var(--ny-s);
+  font-weight: 600;
+  transition: background-color var(--ny-dur) var(--ny-ease);
+}
+
+#newyear-poster-root .ny-act-btn.is-on {
+  background: var(--ny-butter);
+  border-color: var(--ny-butter);
+  color: var(--ny-wine);
+  font-weight: 700;
+}
+
+#newyear-poster-root .ny-nutri-strip {
+  margin-top: 14px;
+  padding: 9px 10px;
+  background: rgba(103, 35, 30, 0.26);
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+
+#newyear-poster-root .ny-nutri-val {
+  display: block;
+  font-family: var(--ny-serif);
+  font-weight: 900;
+  font-size: var(--ny-b);
+  color: var(--ny-butter);
+}
+
+#newyear-poster-root .ny-nutri-lbl {
+  font-size: var(--ny-s);
+  color: var(--ny-cream-soft);
+}
+
+/* Segmented Tabs on Warm Paper */
+#newyear-poster-root .ny-tabs {
+  max-width: 644px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: rgba(172, 67, 58, 0.09);
+  padding: 3px;
+  border-radius: 10px;
+  gap: 3px;
+}
+
+#newyear-poster-root .ny-tabs.two-cols {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+#newyear-poster-root .ny-tab {
+  border: 0;
+  background: transparent;
+  color: var(--ny-paper-sub);
+  padding: 8px 6px;
+  border-radius: 8px;
+  font-family: var(--ny-serif);
+  font-size: var(--ny-b);
+  font-weight: 700;
+  text-align: center;
+  transition: background-color var(--ny-dur) var(--ny-ease), color var(--ny-dur) var(--ny-ease);
+}
+
+#newyear-poster-root .ny-tab.active {
+  background: var(--ny-red);
+  color: var(--ny-cream);
+  box-shadow: 0 2px 6px rgba(103, 35, 30, 0.22);
+}
+
+/* Detail Ingredient Ledger */
+#newyear-poster-root .ny-ing-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ny-paper-line);
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+#newyear-poster-root .ny-ing-prog {
+  font-size: var(--ny-s);
+  color: var(--ny-paper-sub);
+  font-weight: 600;
+}
+
+#newyear-poster-root .ny-ing-ctrls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#newyear-poster-root .ny-notes-toggle {
+  border: 1px solid var(--ny-paper-line);
+  background: var(--ny-paper-card);
+  color: var(--ny-paper-sub);
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: var(--ny-s);
+  font-weight: 600;
+}
+
+#newyear-poster-root .ny-notes-toggle.is-active {
+  border-color: rgba(172, 67, 58, 0.38);
+  color: var(--ny-red-deep);
+}
+
+#newyear-poster-root .ny-scale-seg {
+  display: inline-flex;
+  background: rgba(172, 67, 58, 0.1);
+  padding: 2px;
+  border-radius: 7px;
+  gap: 2px;
+}
+
+#newyear-poster-root .ny-scale-seg button {
+  border: 0;
+  background: transparent;
+  color: var(--ny-paper-sub);
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: var(--ny-s);
+  font-weight: 700;
+}
+
+#newyear-poster-root .ny-scale-seg button.active {
+  background: var(--ny-red);
+  color: var(--ny-cream);
+}
+
+#newyear-poster-root .ny-ledger-item {
+  padding: 11px 2px;
+  border-bottom: 1px dashed var(--ny-paper-line);
+  cursor: pointer;
+  user-select: none;
+  transition: opacity var(--ny-dur) var(--ny-ease);
+}
+
+#newyear-poster-root .ny-ledger-item:last-child {
+  border-bottom: 0;
+}
+
+#newyear-poster-root .ny-ledger-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#newyear-poster-root .ny-ledger-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ny-paper-ink);
+  line-height: 1.4;
+}
+
+#newyear-poster-root .ny-ledger-amt {
+  font-family: var(--ny-serif);
+  font-size: var(--ny-b);
+  font-weight: 900;
+  color: var(--ny-red-deep);
+  background: rgba(245, 236, 155, 0.72);
+  padding: 1px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#newyear-poster-root .ny-ledger-note {
+  margin-top: 3px;
+  font-size: var(--ny-s);
+  color: var(--ny-paper-sub);
+  line-height: 1.45;
+}
+
+#newyear-poster-root .hide-notes .ny-ledger-note {
+  display: none;
+}
+
+#newyear-poster-root .ny-ledger-item.is-done {
+  opacity: 0.42;
+}
+
+#newyear-poster-root .ny-ledger-item.is-done .ny-ledger-name,
+#newyear-poster-root .ny-ledger-item.is-done .ny-ledger-amt {
+  text-decoration: line-through;
+}
+
+/* Detail Steps & Notes */
+#newyear-poster-root .ny-step-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 4px;
+}
+
+#newyear-poster-root .ny-step-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--ny-paper-line);
+}
+
+#newyear-poster-root .ny-step-row:last-child {
+  border-bottom: 0;
+}
+
+#newyear-poster-root .ny-step-row.is-done .ny-step-content {
+  text-decoration: line-through;
+  opacity: 0.46;
+}
+
+#newyear-poster-root .ny-step-row.is-done .ny-peacock-num {
+  opacity: 0.5;
+}
+
+#newyear-poster-root .ny-step-content {
+  flex: 1;
+  min-width: 0;
+}
+
+#newyear-poster-root .ny-step-sum {
+  font-family: var(--ny-serif);
+  font-size: var(--ny-h);
+  font-weight: 900;
+  color: var(--ny-red-deep);
+  margin-bottom: 4px;
+}
+
+#newyear-poster-root .ny-step-txt {
+  font-size: 1rem;
+  line-height: 1.76;
+  color: var(--ny-paper-ink);
+}
+
+#newyear-poster-root .ny-note-card {
+  background: var(--ny-paper-card);
+  border: 1px solid var(--ny-paper-line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+#newyear-poster-root .ny-note-h3 {
+  margin: 0 0 4px;
+  font-family: var(--ny-serif);
+  font-size: var(--ny-b);
+  font-weight: 700;
+  color: var(--ny-red-deep);
+}
+
+#newyear-poster-root .ny-note-p {
+  margin: 0;
+  font-size: var(--ny-s);
+  color: var(--ny-paper-sub);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+#newyear-poster-root .ny-source-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--ny-red-deep);
+  font-size: var(--ny-s);
+  font-weight: 700;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  word-break: break-all;
+}
+
+/* Prev / Next Recipe Footer Links on Detail */
+#newyear-poster-root .ny-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ny-paper-line);
+  font-family: var(--ny-serif);
+  font-size: var(--ny-s);
+  font-weight: 700;
+  color: var(--ny-red-deep);
+}
+
+/* Local Photo Upload Slot inside New Year Detail (optional lightweight button) */
+#newyear-poster-root .ny-photo-tools {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Shopping List Controls */
+#newyear-poster-root .ny-shop-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+#newyear-poster-root .ny-sel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(245, 236, 155, 0.72);
+  color: var(--ny-wine);
+  border: 1px solid rgba(172, 67, 58, 0.24);
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: var(--ny-s);
+  font-weight: 700;
+}
+
+#newyear-poster-root .ny-sel-pill button {
+  border: 0;
+  background: transparent;
+  color: var(--ny-red-deep);
+  padding: 0 2px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+#newyear-poster-root .ny-shop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+#newyear-poster-root .ny-shop-btn {
+  border: 1px solid var(--ny-paper-line);
+  background: var(--ny-paper-card);
+  color: var(--ny-paper-ink);
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: var(--ny-s);
+  font-weight: 600;
+}
+
+#newyear-poster-root .ny-shop-btn.is-primary {
+  background: var(--ny-red);
+  border-color: var(--ny-red);
+  color: var(--ny-cream);
+}
+
+#newyear-poster-root .ny-shop-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+#newyear-poster-root .ny-shop-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--ny-paper-line);
+  border-radius: 8px;
+  background: var(--ny-paper-card);
+  color: var(--ny-paper-ink);
+  font-size: var(--ny-b);
+  outline: none;
+}
+
+#newyear-poster-root .ny-shop-input:focus {
+  border-color: var(--ny-red);
+}
+
+#newyear-poster-root .ny-shop-pick-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 4px;
+  border-bottom: 1px dashed var(--ny-paper-line);
+}
+
+#newyear-poster-root .ny-shop-pick-row.is-selected {
+  background: rgba(172, 67, 58, 0.06);
+  padding-left: 8px;
+  padding-right: 8px;
+  border-radius: 6px;
+}
+
+#newyear-poster-root .ny-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ny-red);
+  background: var(--ny-paper-card);
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+#newyear-poster-root .ny-stepper button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  color: var(--ny-red);
+  font-weight: 700;
+}
+
+#newyear-poster-root .ny-stepper span {
+  min-width: 32px;
+  text-align: center;
+  font-size: var(--ny-s);
+  font-weight: 700;
+  color: var(--ny-paper-ink);
+}
+
+/* Footer */
+#newyear-poster-root .ny-footer {
+  max-width: 680px;
+  margin: 20px auto 0;
+  padding: 14px 18px 8px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#newyear-poster-root .ny-footer-tag {
+  font-family: var(--ny-serif);
+  font-size: var(--ny-s);
+  color: var(--ny-cream-soft);
+  letter-spacing: 0.04em;
+}
+
+#newyear-poster-root .ny-footer-big {
+  font-family: var(--ny-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ny-butter);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+#newyear-poster-root .ny-art-swallow {
+  width: 64px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+/* Desktop Wide-Screen Layout (PC & Tablet) */
+@media (min-width: 760px) {
+  #newyear-poster-root .ny-topbar,
+  #newyear-poster-root .ny-hero,
+  #newyear-poster-root .ny-red-stage,
+  #newyear-poster-root .ny-paper-body,
+  #newyear-poster-root .ny-footer,
+  #newyear-poster-root .ny-detail-head {
+    max-width: 960px;
+  }
+  #newyear-poster-root .ny-cats-inner,
+  #newyear-poster-root .ny-tabs {
+    max-width: 924px;
+  }
+  #newyear-poster-root .ny-dishes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+  }
+  #newyear-poster-root .ny-dish-photo {
+    grid-column: 1 / -1;
+  }
+}
+
+.ny-toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: #F5EC9B;
+  color: #67231E;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-weight: 900;
+  font-size: 0.8125rem;
+  padding: 8px 16px;
+  border-radius: 10px;
+  box-shadow: 3px 4px 0 #67231E;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+  z-index: 90;
+  white-space: nowrap;
+}
+.ny-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #newyear-poster-root *,
+  #newyear-poster-root *::before,
+  #newyear-poster-root *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

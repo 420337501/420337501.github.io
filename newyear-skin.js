@@ -311,12 +311,11 @@
         (r.recipeIngredient || []).some(i => (i.display || i.note || '').toLowerCase().includes(q))
       );
     });
-    return list.slice().sort((a, b) => {
-      const pa = resolvePhoto(a) ? 1 : 0;
-      const pb = resolvePhoto(b) ? 1 : 0;
-      if (pa !== pb) return pb - pa;
-      return String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''));
-    });
+    return list.slice().sort((a, b) =>
+      String(b.updatedAt || b.createdAt || b.dateAdded || '').localeCompare(
+        String(a.updatedAt || a.createdAt || a.dateAdded || '')
+      )
+    );
   }
 
   function recipeHref(slug) {
